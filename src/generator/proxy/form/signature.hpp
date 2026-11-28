@@ -5,6 +5,7 @@
 #define MU_GENERATOR_PROXY_FORM_SIGNATURE_HPP
 
 #include <okular/core/form.h>
+#include <okular/core/signatureutils.h>
 #include <okular/core/version.h>
 
 #include <QtCore/qglobal.h>

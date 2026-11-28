@@ -225,10 +225,10 @@ kcoreaddons_add_plugin(okularGenerator_mupdfng
     SOURCES ${okularGenerator_mupdfng_SRCS}
 )
 add_dependencies(okularGenerator_mupdfng ng_build_info)
-# Keep the embedded Paperbox implementation private to the Okular plugin.
-target_link_options(okularGenerator_mupdfng PRIVATE
-    "LINKER:--exclude-libs,$<TARGET_FILE_NAME:Paperbox::paperbox>"
-    "LINKER:--exclude-libs,$<TARGET_FILE_NAME:Paperbox::nss>")
+# Qt explicitly exports its plugin entry points.
+set_target_properties(okularGenerator_mupdfng PROPERTIES
+    CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+target_link_options(okularGenerator_mupdfng PRIVATE "LINKER:--exclude-libs,ALL")
 qt_add_resources(okularGenerator_mupdfng "mupdfng_xmlgui"
     PREFIX "/kxmlgui5/okular_mupdfng"
     BASE "generator/ui"

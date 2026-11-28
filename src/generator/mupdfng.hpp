@@ -9,6 +9,7 @@
 #include <okular/core/fontinfo.h>
 #include <okular/core/generator.h>
 #include <okular/core/observer.h>
+#include <okular/core/signatureutils.h>
 #include <okular/core/version.h>
 #include <okular/interfaces/configinterface.h>
 #include <okular/interfaces/guiinterface.h>

@@ -5,6 +5,7 @@
 #define MU_GENERATOR_CONVERSION_SIGNING_HPP
 
 #include <okular/core/document.h>
+#include <okular/core/signatureutils.h>
 
 #include "generator/config/settings.hpp"
 #include "paperbox_model.hpp"

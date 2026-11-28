@@ -24,6 +24,7 @@
 
 #include <array>
 #include <cstdint>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -359,6 +360,15 @@ private slots:
         QCOMPARE(signedDigest.result, ::Mu::Model::SigningResult::Success);
         QVERIFY(!signedDigest.cms.empty());
         QVERIFY(signedDigest.details.empty());
+
+        // Reject the whole PIN even when the prefix matches an authenticated token.
+        constexpr char pinWithNul[] = "correct-test-pin\0ignored";
+        const std::string_view malformedPin(pinWithNul, sizeof(pinWithNul) - 1);
+        QVERIFY(!paperbox::nss::checkSigningCertificatePassword(options.nickname.toStdString(), malformedPin));
+        const auto rejectedNul =
+            paperbox::nss::makeSigningProvider(malformedPin)({ options.nickname.toStdString(), digest });
+        QCOMPARE(rejectedNul.result, ::Mu::Model::SigningResult::BadPassphrase);
+        QVERIFY(rejectedNul.cms.empty());
     }
 
     void urlSchemeDatabasePath()
