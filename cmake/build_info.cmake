@@ -28,4 +28,19 @@ if(MU_GIT_EXECUTABLE AND EXISTS "${MU_SOURCE_DIR}/.git")
     endif()
 endif()
 
+set(MU_PAPERBOX_REVISION "")
+set(paperbox_hash "")
+set(paperbox_source "${MU_SOURCE_DIR}/thirdparty/paperbox")
+if(MU_GIT_EXECUTABLE AND EXISTS "${paperbox_source}/.git")
+    execute_process(
+        COMMAND "${MU_GIT_EXECUTABLE}" rev-parse HEAD
+        WORKING_DIRECTORY "${paperbox_source}"
+        OUTPUT_VARIABLE paperbox_hash OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET TIMEOUT 5)
+elseif(EXISTS "${MU_SOURCE_DIR}/cmake/paperbox-revision.txt")
+    file(STRINGS "${MU_SOURCE_DIR}/cmake/paperbox-revision.txt" paperbox_hash LIMIT_COUNT 1)
+endif()
+if(paperbox_hash MATCHES "^[0-9a-f]+$")
+    string(SUBSTRING "${paperbox_hash}" 0 7 MU_PAPERBOX_REVISION)
+endif()
+
 configure_file("${MU_SOURCE_DIR}/cmake/build_info.hpp.in" "${MU_BUILD_INFO_FILE}" @ONLY)

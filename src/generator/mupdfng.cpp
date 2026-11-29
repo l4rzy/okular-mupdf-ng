@@ -749,6 +749,10 @@ QString Main::generatorExtraDescription() const
 
     QString result = m_paperboxClient.usesSystemMuPdf() ? i18n("MuPDF: %1 (system library)", engineVersion)
                                                         : i18n("MuPDF: %1 (bundled, patched)", engineVersion);
+    const QString paperboxRevision = Mu::PAPERBOX_REVISION.empty()
+        ? i18n("Unknown")
+        : QString::fromLatin1(Mu::PAPERBOX_REVISION.data(), static_cast<qsizetype>(Mu::PAPERBOX_REVISION.size()));
+    result.prepend(i18n("Paperbox revision: %1", paperboxRevision) + QLatin1Char('\n'));
     if (!Mu::GIT_BUILD.empty()) {
         const QString gitBuild = QString::fromUtf8(Mu::GIT_BUILD.data(), static_cast<qsizetype>(Mu::GIT_BUILD.size()));
         result.prepend(i18n("[git build: %1]", gitBuild) + QLatin1Char('\n'));

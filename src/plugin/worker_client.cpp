@@ -92,7 +92,7 @@ void WorkerClient::deliverEvents()
                                           value.resourceLimited,
                                           QString::fromStdString(value.error));
                 else if constexpr (std::is_same_v<T, ::paperbox::signal::ExportProgressEvent>)
-                    Q_EMIT exportProgress(std::move(value));
+                    Q_EMIT exportProgress(std::forward<decltype(value)>(value));
             },
             std::move(event));
     }

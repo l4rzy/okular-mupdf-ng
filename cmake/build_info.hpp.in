@@ -8,6 +8,7 @@ namespace Mu {
 
 // Empty for clean tagged releases and source archives without Git metadata.
 inline constexpr std::string_view GIT_BUILD = "@MU_GIT_BUILD@";
+inline constexpr std::string_view PAPERBOX_REVISION = "@MU_PAPERBOX_REVISION@";
 
 } // namespace Mu
 

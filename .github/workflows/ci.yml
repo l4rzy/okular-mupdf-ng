@@ -136,6 +136,7 @@ jobs:
           paperbox_commit=$(git rev-parse HEAD:thirdparty/paperbox)
           git -C thirdparty/paperbox archive --prefix="$prefix/thirdparty/paperbox/" "$paperbox_commit" \
             | tar -xf - -C "$scratch"
+          printf '%s\n' "$paperbox_commit" > "$scratch/$prefix/cmake/paperbox-revision.txt"
           tar -czf "release-assets/$prefix.tar.gz" -C "$scratch" "$prefix"
 
       - name: Attach packages and source to GitHub release

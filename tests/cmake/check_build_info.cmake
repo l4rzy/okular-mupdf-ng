@@ -35,6 +35,13 @@ function(checkBuildInfo source expected)
     endif()
 endfunction()
 
+function(checkPaperboxRevision expected)
+    file(READ "${header}" content)
+    if(NOT content MATCHES "PAPERBOX_REVISION = \"${expected}\";")
+        message(FATAL_ERROR "Expected Paperbox revision '${expected}', got:\n${content}")
+    endif()
+endfunction()
+
 runGit(init -q)
 checkBuildInfo("${repository}" "")
 # Signing and hooks belong to the developer's workflow, not fixture setup.
@@ -82,3 +89,18 @@ checkBuildInfo("${repository}" "" "-DMU_GIT_EXECUTABLE=${TEST_ROOT}/missing-git"
 file(MAKE_DIRECTORY "${repository}/archive/cmake")
 file(COPY "${PROJECT_SOURCE_DIR}/cmake/build_info.hpp.in" DESTINATION "${repository}/archive/cmake")
 checkBuildInfo("${repository}/archive" "")
+checkPaperboxRevision("")
+
+file(WRITE "${repository}/archive/cmake/paperbox-revision.txt" "bad revision\n")
+checkBuildInfo("${repository}/archive" "")
+checkPaperboxRevision("")
+file(WRITE "${repository}/archive/cmake/paperbox-revision.txt" "0123456789abcdef0123456789abcdef01234567\n")
+checkBuildInfo("${repository}/archive" "")
+checkPaperboxRevision("0123456")
+
+# Submodules and worktrees have a .git file. Use the bundled checkout's HEAD.
+runGit(rev-parse --short=7 HEAD^)
+set(paperbox_hash "${git_output}")
+runGit(worktree add --detach -q "${repository}/archive/thirdparty/paperbox" HEAD^)
+checkBuildInfo("${repository}/archive" "")
+checkPaperboxRevision("${paperbox_hash}")
