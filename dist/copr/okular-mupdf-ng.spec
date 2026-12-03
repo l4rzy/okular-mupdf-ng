@@ -3,6 +3,8 @@
 # Keep these values in sync with thirdparty/paperbox/cmake/mupdf.version.
 %global mupdf_version 1.28.7
 %global mupdf_sha256 4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea
+# Match the Paperbox submodule commit recorded by the release tag.
+%global paperbox_commit 9bcbd274babe5bc87edab583f9100566467ee8c0
 %global _vpath_builddir build
 %global tessdata_dir %{_datadir}/tesseract/tessdata
 
@@ -14,8 +16,9 @@ Release:        1%{?dist}
 Summary:        Secure and fast MuPDF-based backend for Okular
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND OFL-1.1 AND BSD-2-Clause
 URL:            https://github.com/l4rzy/okular-mupdf-ng
-Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/%{mupdf_version}/mupdf-%{mupdf_version}-source.tar.gz
+Source2:        https://github.com/l4rzy/paperbox/archive/%{paperbox_commit}.tar.gz#/paperbox-%{paperbox_commit}.tar.gz
 
 BuildRequires:  cmake >= 3.20
 BuildRequires:  cargo >= 1.91
@@ -69,6 +72,9 @@ Includes the mupdfng-cli command-line utility.
 %prep
 printf '%s  %s\n' '%{mupdf_sha256}' '%{SOURCE1}' | sha256sum --check --status
 %setup -q -a 1
+mkdir -p thirdparty/paperbox
+tar -xzf '%{SOURCE2}' --strip-components=1 -C thirdparty/paperbox
+printf '%s\n' '%{paperbox_commit}' > cmake/paperbox-revision.txt
 mv mupdf-%{mupdf_version}-source thirdparty/paperbox/thirdparty/
 test "$(sed -n '1p' thirdparty/paperbox/cmake/mupdf.version)" = '%{mupdf_version}'
 test "$(sed -n '2p' thirdparty/paperbox/cmake/mupdf.version)" = '%{mupdf_sha256}'
