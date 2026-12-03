@@ -33,8 +33,8 @@
     <param name="compression">gz</param>
   </service>
 
-  <!-- Generate vendor.tar.gz with python3 scripts/vendor-boko.py from the
-       matching source checkout, then upload it. -->
+  <!-- Generate vendor.tar.gz with script/vendor-boko.py from the Paperbox
+       checkout matching the release, then upload it. -->
   <service name="cargo_vendor" mode="manual">
     <param name="src">*okular-mupdf-ng-*.tar.gz</param>
     <param name="cargotoml">thirdparty/paperbox/src/worker/engine/kindle/Cargo.toml</param>

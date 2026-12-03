@@ -1,3 +1,11 @@
+okular-mupdf-ng (0.6.6-1) unstable; urgency=medium
+
+  * Use Paperbox for document processing and update bundled MuPDF to 1.28.7.
+  * Load PDF page geometry faster and skip form updates on pages without annotations.
+  * Select the optional Bubblewrap profile with MUPDFNG_WORKER_SANDBOX=bwrap.
+
+ -- l4rzy <me@23ro.org>  Wed, 02 Dec 2026 22:42:11 -0500
+
 okular-mupdf-ng (0.6.5-1) unstable; urgency=medium
 
   * Fix text selection and reading order in tables.

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 03:42:11 UTC 2026 - l4rzy <me@23ro.org>
+
+- Use Paperbox for document processing and update bundled MuPDF to 1.28.7.
+- Load PDF page geometry faster and skip form updates on pages without annotations.
+- Select the optional Bubblewrap profile with MUPDFNG_WORKER_SANDBOX=bwrap.
+
+-------------------------------------------------------------------
 Sat Nov 21 01:18:06 UTC 2026 - l4rzy <me@23ro.org>
 
 - Fix text selection and reading order in tables.
