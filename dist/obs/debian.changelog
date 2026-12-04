@@ -1,3 +1,11 @@
+okular-mupdf-ng (0.6.7-1) unstable; urgency=medium
+
+  * Fetch the pinned Paperbox sources separately in Fedora COPR builds.
+  * Disable LTO in Fedora COPR builds to avoid GCC linker errors.
+  * Disable distribution LTO flags in Debian and Ubuntu OBS builds.
+
+ -- l4rzy <me@23ro.org>  Thu, 03 Dec 2026 22:10:02 -0500
+
 okular-mupdf-ng (0.6.6-1) unstable; urgency=medium
 
   * Use Paperbox for document processing and update bundled MuPDF to 1.28.7.

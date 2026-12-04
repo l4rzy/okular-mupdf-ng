@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec  4 03:10:02 UTC 2026 - l4rzy <me@23ro.org>
+
+- Update to version 0.6.7.
+- Fetch the pinned Paperbox sources separately in Fedora COPR builds.
+- Disable LTO in Fedora COPR builds to avoid GCC linker errors.
+- Disable distribution LTO flags in Debian and Ubuntu OBS builds.
+
+-------------------------------------------------------------------
 Thu Dec  3 03:42:11 UTC 2026 - l4rzy <me@23ro.org>
 
 - Use Paperbox for document processing and update bundled MuPDF to 1.28.7.

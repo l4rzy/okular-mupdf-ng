@@ -13,7 +13,7 @@
 %bcond_without tests
 
 Name:           okular-mupdf-ng
-Version:        0.6.6
+Version:        0.6.7
 Release:        1%{?dist}
 Summary:        Secure and fast MuPDF-based backend for Okular
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND OFL-1.1 AND BSD-2-Clause
@@ -122,6 +122,10 @@ ctest --test-dir %{_vpath_builddir} --output-on-failure --parallel %{_smp_build_
 %{_datadir}/okular-mupdf-ng/Allura-Regular.ttf
 
 %changelog
+* Thu Dec 03 2026 l4rzy <me@23ro.org> - 0.6.7-1
+- Fetch the pinned Paperbox sources separately in Fedora COPR builds.
+- Disable LTO in Fedora COPR builds to avoid GCC linker errors.
+
 * Wed Dec 02 2026 l4rzy <me@23ro.org> - 0.6.6-1
 - Use Paperbox for document processing and update bundled MuPDF to 1.28.7.
 - Load PDF page geometry faster and skip form updates on pages without annotations.
