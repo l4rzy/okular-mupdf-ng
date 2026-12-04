@@ -7,6 +7,8 @@
 %global paperbox_commit 9bcbd274babe5bc87edab583f9100566467ee8c0
 %global _vpath_builddir build
 %global tessdata_dir %{_datadir}/tesseract/tessdata
+# Work around unresolved debug-info references when GCC LTO links libpaperbox.a.
+%global _lto_cflags %{nil}
 
 %bcond_without tests
 
@@ -89,6 +91,7 @@ cargo fetch --locked --manifest-path thirdparty/paperbox/src/worker/engine/kindl
     -DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=ON \
     -DUSE_SYSTEM_MUPDF:BOOL=OFF \
     -DBUILD_TESTING:BOOL=%{with tests} \
+    -DENABLE_LTO:BOOL=OFF \
     -DENABLE_BUILD_TREE_WORKER:BOOL=OFF \
     -DENABLE_MU_DEBUG:BOOL=OFF \
     -DDISABLE_WORKER_SANDBOX:BOOL=OFF \

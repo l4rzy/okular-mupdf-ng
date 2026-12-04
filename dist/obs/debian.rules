@@ -5,7 +5,8 @@ include /usr/share/dpkg/architecture.mk
 
 export CC = gcc
 export CXX = g++
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# Keep dpkg's LTO flags off as well as CMake's, including on Ubuntu.
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
 export QT_QPA_PLATFORM = offscreen
 export CARGO_NET_OFFLINE = true
 
