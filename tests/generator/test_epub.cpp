@@ -39,6 +39,7 @@
 #include <okular/core/observer.h>
 #include <okular/core/page.h>
 #include <okular/core/settings_core.h>
+#include <okular/core/version.h>
 
 #include <mupdf/fitz.h>
 
@@ -313,7 +314,12 @@ private slots:
         if (!canSave)
             QVERIFY(!document.canSign());
         const QString target = m_root.filePath(QStringLiteral("native-save.pdf"));
+#if OKULAR_VERSION >= QT_VERSION_CHECK(26, 11, 70)
+        QString error;
+        QCOMPARE(document.saveChanges(target, &error), canSave);
+#else // OKULAR_VERSION >= QT_VERSION_CHECK(26, 11, 70)
         QCOMPARE(document.saveChanges(target), canSave);
+#endif // OKULAR_VERSION >= QT_VERSION_CHECK(26, 11, 70)
         QCOMPARE(QFile::exists(target), canSave);
         if (canSave)
             QVERIFY(QFile::remove(target));
