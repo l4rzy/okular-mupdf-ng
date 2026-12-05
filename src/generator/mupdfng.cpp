@@ -484,11 +484,8 @@ bool Main::requiresSettingsRestart() const
 void Main::addPages(KConfigDialog* dialog)
 {
     MuPDFNGSettingsWidget* w = new MuPDFNGSettingsWidget(dialog);
-    dialog->addPage(w,
-                    MuPDFNGSettings::self(),
-                    i18n("MuPDF-NG"),
-                    QStringLiteral("okular-mupdf-ng"),
-                    i18n("MuPDF-NG Configuration"));
+    dialog->addPage(
+        w, MuPDFNGSettings::self(), i18n("MuPDF-NG"), QStringLiteral("mupdfng"), i18n("MuPDF-NG Configuration"));
     w->updateCustomCssButtonText();
     connect(dialog, &KConfigDialog::settingsChanged, this, [this, w] {
         if (!requiresSettingsRestart())
