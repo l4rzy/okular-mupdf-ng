@@ -235,6 +235,7 @@ target_include_directories(test_plugin_workerclientstate PRIVATE ../src)
 target_link_libraries(test_plugin_workerclientstate PRIVATE ng_plugin_worker)
 target_compile_definitions(test_plugin_workerclientstate PRIVATE
     WORKER_BUILD_PATH="$<TARGET_FILE:paperbox-worker>"
+    TEST_ENCRYPTED_PDF_PATH="${CMAKE_CURRENT_SOURCE_DIR}/pdf/forms/encrypted.pdf"
     TEST_PDF_PATH="${CMAKE_CURRENT_SOURCE_DIR}/pdf/layers.pdf")
 
 add_layer_test(test_generator_config generator/test_config.cpp generator

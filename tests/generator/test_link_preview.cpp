@@ -1708,7 +1708,7 @@ private slots:
         Plugin::WorkerClient worker;
         QVERIFY(worker.start(QStringLiteral(WORKER_BUILD_PATH)));
         QList<Plugin::WorkerClient::PageInfo> pages;
-        QCOMPARE(worker.open(QStringLiteral(TEST_PDF_PATH), { }, pages), Model::OpenStatus::Success);
+        QVERIFY(worker.open(QStringLiteral(TEST_PDF_PATH), { }, pages).has_value());
         QVERIFY(!pages.isEmpty());
         Generator::LinkPreview previews(
             [&](int page, QSize size, const auto& cancelled) {

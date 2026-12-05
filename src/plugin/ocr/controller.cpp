@@ -150,8 +150,8 @@ bool Controller::shouldSchedulePage(int page)
         if (page != m_focus.focus())
             return false;
         const auto boxes =
-            m_backend->paperboxClient().getTextBoxesForPage(page, m_config.dpiX, m_config.dpiY, /*skipAnnots=*/true);
-        count = m_nativeTextBoxCounts.insert(page, boxes.size());
+            m_backend->paperboxClient().extractPageText(page, m_config.dpiX, m_config.dpiY, /*skipAnnots=*/true);
+        count = m_nativeTextBoxCounts.insert(page, boxes ? boxes->size() : 0);
     }
     return count.value() < m_config.triggerThreshold;
 }
@@ -241,8 +241,8 @@ void Controller::finish(quint64 jobId, int page)
         return;
     const auto request = std::move(m_activeJob->request);
     m_activeJob.reset();
-    auto result = m_backend->paperboxClient().ocrResult(jobId);
-    if (result.status != Model::OcrStatus::Success) {
+    auto result = m_backend->paperboxClient().takeOcrResult(jobId);
+    if (!result || result->status != Model::OcrStatus::Success) {
         handleFailure(page);
         return;
     }
@@ -253,8 +253,8 @@ void Controller::finish(quint64 jobId, int page)
                              page,
                              request.language.toStdString(),
                              request.dpi,
-                             result.boxes);
-    deliver(page, std::move(result.boxes), CompletionSource::OcrCompleted);
+                             result->boxes);
+    deliver(page, std::move(result->boxes), CompletionSource::OcrCompleted);
     startNext();
 }
 

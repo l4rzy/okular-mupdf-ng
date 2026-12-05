@@ -9,6 +9,7 @@
 #include <QRect>
 #include <QStandardPaths>
 #include <chrono>
+#include <expected>
 #include <iterator>
 #include <memory>
 #include <span>
@@ -21,6 +22,15 @@ namespace {
 std::filesystem::path nativePath(const QString& path)
 {
     return QFile::encodeName(path).toStdString();
+}
+
+paperbox::Result<void> assignOpenedPages(paperbox::Result<paperbox::OpenedDocument> opened,
+                                         QList<WorkerClient::PageInfo>& pages)
+{
+    if (!opened)
+        return std::unexpected(std::move(opened.error()));
+    pages.assign(std::make_move_iterator(opened->pages.begin()), std::make_move_iterator(opened->pages.end()));
+    return { };
 }
 
 } // namespace
@@ -67,7 +77,7 @@ bool WorkerClient::start(const QString& binaryPath, const QStringList& tessDataD
                              "Mu::Plugin",
                              "Unknown MUPDFNG_WORKER_SANDBOX value. Falling back to the built-in sandbox.");
     }
-    return m_client.start(std::move(options));
+    return m_client.startSession(std::move(options)).has_value();
 }
 
 void WorkerClient::deliverEvents()
@@ -98,27 +108,19 @@ void WorkerClient::deliverEvents()
     }
 }
 
-Model::OpenStatus
+paperbox::Result<void>
 WorkerClient::open(const QString& path, const QString& password, QList<PageInfo>& pages, Model::DocumentType type)
 {
-    std::vector<PageInfo> native;
-    const auto result = m_client.open(nativePath(path), password.toStdString(), &native, type);
-    if (result == Model::OpenStatus::Success)
-        pages.assign(std::make_move_iterator(native.begin()), std::make_move_iterator(native.end()));
-    return result;
+    return assignOpenedPages(m_client.open(nativePath(path), { type, password.toStdString() }), pages);
 }
 
-Model::OpenStatus WorkerClient::openData(const QByteArray& data,
-                                         const QString& password,
-                                         QList<PageInfo>& pages,
-                                         Model::DocumentType type)
+paperbox::Result<void> WorkerClient::openData(const QByteArray& data,
+                                              const QString& password,
+                                              QList<PageInfo>& pages,
+                                              Model::DocumentType type)
 {
-    std::vector<PageInfo> native;
     const auto bytes = std::as_bytes(std::span(data.constData(), static_cast<std::size_t>(data.size())));
-    const auto result = m_client.openData(bytes, password.toStdString(), &native, type);
-    if (result == Model::OpenStatus::Success)
-        pages.assign(std::make_move_iterator(native.begin()), std::make_move_iterator(native.end()));
-    return result;
+    return assignOpenedPages(m_client.openData(bytes, { type, password.toStdString() }), pages);
 }
 
 void WorkerClient::validateSignatures(QList<PageInfo>& pages, bool checkOcsp) const
@@ -141,7 +143,7 @@ QImage WorkerClient::render(int page,
         viewport = Model::RenderTile { tile.x(), tile.y(), tile.width(), tile.height() };
     if (shouldAbort && shouldAbort())
         return { };
-    auto job = m_client.renderAsync(page, width, height, viewport, links != nullptr);
+    auto job = m_client.renderAsync({ page, width, height, viewport, links != nullptr });
     bool ready;
     do {
         ready = job.waitFor(std::chrono::milliseconds(10));
@@ -150,12 +152,12 @@ QImage WorkerClient::render(int page,
             return { };
         }
     } while (!ready);
-    auto result = job.take();
-    if (links)
-        *links = std::move(result.links);
-    if (!result.frame)
+    auto result = job.takeResult();
+    if (!result)
         return { };
-    auto frame = std::make_unique<::paperbox::RenderedFrame>(std::move(result.frame));
+    if (links)
+        *links = std::move(result->links);
+    auto frame = std::make_unique<::paperbox::RenderedFrame>(std::move(result->frame));
     const auto cleanup = [](void* pointer) {
         delete static_cast<::paperbox::RenderedFrame*>(pointer);
     };
@@ -191,12 +193,13 @@ WorkerClient::sign(const Model::SignOptions& options, const QString& password, c
 
 bool WorkerClient::exportDocument(const QString& target, const Model::ExportOptions& options)
 {
-    return m_client.exportDocument(nativePath(target), options);
+    return m_client.exportToFile(nativePath(target), options).has_value();
 }
 
 std::optional<quint64> WorkerClient::startExport(const QString& target, const Model::ExportOptions& options) const
 {
-    return m_client.startExport(nativePath(target), options);
+    const auto job = m_client.submitExport(nativePath(target), options);
+    return job ? std::optional<quint64>(*job) : std::nullopt;
 }
 
 Model::ResolvedLink WorkerClient::resolveLink(const QString& uri) const
@@ -206,7 +209,8 @@ Model::ResolvedLink WorkerClient::resolveLink(const QString& uri) const
 
 std::optional<quint64> WorkerClient::startOcrPage(int page, const QString& language, int dpi) const
 {
-    return m_client.startOcrPage(page, language.toStdString(), dpi);
+    const auto job = m_client.submitOcrPage(page, language.toStdString(), dpi);
+    return job ? std::optional<quint64>(*job) : std::nullopt;
 }
 
 bool WorkerClient::modifyAnnotation(int page, const QString& id, const Model::Annotation& value, bool appearance) const

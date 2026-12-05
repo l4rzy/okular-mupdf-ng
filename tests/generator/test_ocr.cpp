@@ -128,7 +128,7 @@ private:
         if (!worker.start(QStringLiteral(WORKER_BUILD_PATH)))
             return false;
         QList<Mu::Plugin::WorkerClient::PageInfo> pages;
-        if (worker.open(path, { }, pages) != Mu::Model::OpenStatus::Success || pages.size() < pageText.size())
+        if (!worker.open(path, { }, pages) || pages.size() < pageText.size())
             return false;
         const auto metadata = worker.getDocumentInfo({ QStringLiteral("hash") });
         const auto hash = metadata.values.find("hash");

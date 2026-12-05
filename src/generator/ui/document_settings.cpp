@@ -67,17 +67,16 @@ void restoreReflowPosition(Okular::Document* doc,
         for (int index = std::max(0, target.pageNumber - 8);
              index <= std::min(static_cast<int>(doc->pages()) - 1, target.pageNumber + 8);
              ++index) {
-            bool success = false;
-            auto next = client.getTextBoxesForPage(index, width, pageHeight, true, &success);
-            if (!success || boxes.size() + next.size() > 100'000) {
+            auto next = client.extractPageText(index, width, pageHeight, true);
+            if (!next || boxes.size() + next->size() > 100'000) {
                 boxes.clear();
                 break;
             }
-            for (auto& box : next) {
+            for (auto& box : *next) {
                 box.top += index * height;
                 box.bottom += index * height;
             }
-            boxes.insert(boxes.end(), std::make_move_iterator(next.begin()), std::make_move_iterator(next.end()));
+            boxes.insert(boxes.end(), std::make_move_iterator(next->begin()), std::make_move_iterator(next->end()));
         }
         if (const auto top = Conversion::findReflowText(boxes, snippet); top && height > 0) {
             target.pageNumber = std::clamp(static_cast<int>(*top / height), 0, static_cast<int>(doc->pages()) - 1);
@@ -157,9 +156,8 @@ bool Main::applyDocumentSettings(const Config::DocumentSettings& settings)
     const int page = static_cast<int>(doc->currentPage());
     const double oldY = oldViewport.rePos.enabled ? std::clamp(oldViewport.rePos.normalizedY, 0.0, 1.0) : 0;
     const double progress = (page + oldY) / doc->pages();
-    const auto snippet =
-        Conversion::captureReflowText(m_paperboxClient.getTextBoxesForPage(page, dpi().width(), dpi().height(), true),
-                                      oldY * doc->page(page)->height());
+    const auto boxes = m_paperboxClient.extractPageText(page, dpi().width(), dpi().height(), true);
+    const auto snippet = boxes ? Conversion::captureReflowText(*boxes, oldY * doc->page(page)->height()) : QString { };
     doc->closeDocument();
     if (doc->openDocument(path, url, mime, password) != Okular::Document::OpenSuccess) {
         Config::writeDocumentSettings(key, previous);

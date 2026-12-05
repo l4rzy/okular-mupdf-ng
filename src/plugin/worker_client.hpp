@@ -41,14 +41,14 @@ public:
     void commitSessionReady();
     /// Marks recovery unrecoverable; no automatic restart will make it Ready.
     void commitSessionFailed();
-    Model::OpenStatus open(const QString& path,
-                           const QString& password,
-                           QList<PageInfo>& pages,
-                           Model::DocumentType type = Model::DocumentType::Pdf);
-    Model::OpenStatus openData(const QByteArray& data,
-                               const QString& password,
-                               QList<PageInfo>& pages,
-                               Model::DocumentType type = Model::DocumentType::Pdf);
+    [[nodiscard]] paperbox::Result<void> open(const QString& path,
+                                              const QString& password,
+                                              QList<PageInfo>& pages,
+                                              Model::DocumentType type = Model::DocumentType::Pdf);
+    [[nodiscard]] paperbox::Result<void> openData(const QByteArray& data,
+                                                  const QString& password,
+                                                  QList<PageInfo>& pages,
+                                                  Model::DocumentType type = Model::DocumentType::Pdf);
     void validateSignatures(QList<PageInfo>& pages, bool checkOcsp) const;
     /// Cancellation is checked on the calling thread and sets the active
     /// render's shared MuPDF abort flag. The terminal response is still drained

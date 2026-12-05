@@ -414,7 +414,7 @@ bool Main::reparseConfig()
 
     // Propagate changed settings to the worker process.
     if (pushWorkerSettings && workerReady()
-        && !m_paperboxClient.setSettings(m_settings.documentSettings(m_paperColorRgb)))
+        && !m_paperboxClient.applySettings(m_settings.documentSettings(m_paperColorRgb)))
         Log::write(Log::Level::Warning, LogComponent, "failed to apply settings after configuration reload");
 
     if (reopenForJavaScript) {
@@ -606,7 +606,7 @@ bool Main::prepareDocumentOpen(const QString& settingsKey)
 
     loadDocumentSettings(settingsKey);
     refreshPaperColor();
-    if (!m_paperboxClient.setSettings(m_settings.documentSettings(m_paperColorRgb))) {
+    if (!m_paperboxClient.applySettings(m_settings.documentSettings(m_paperColorRgb))) {
         Log::write(Log::Level::Warning, LogComponent, "failed to push render settings before opening the document");
         return false;
     }
@@ -640,11 +640,10 @@ Main::loadDocumentWithPassword(const QString& fileName, QVector<Okular::Page*>& 
 
     // Metadata and page geometry return in the same open round trip.
     QList<Plugin::WorkerClient::PageInfo> workerPages;
-    const auto openStatus = m_worker.open(fileName, password, workerPages, docType);
-    if (openStatus == Model::OpenStatus::NeedsPassword)
-        return Okular::Document::OpenNeedsPassword;
-    if (openStatus != Model::OpenStatus::Success)
-        return Okular::Document::OpenError;
+    const auto opened = m_worker.open(fileName, password, workerPages, docType);
+    if (!opened)
+        return opened.error().code == Model::ErrorCode::PasswordRequired ? Okular::Document::OpenNeedsPassword
+                                                                         : Okular::Document::OpenError;
 
     // Retain the source only after the worker accepted it; restart recovery
     // must never reopen a failed or partially initialized document.
@@ -681,11 +680,10 @@ Okular::Document::OpenResult Main::loadDocumentFromDataWithPassword(const QByteA
         return Okular::Document::OpenError;
 
     QList<Plugin::WorkerClient::PageInfo> workerPages;
-    const auto openStatus = m_worker.openData(fileData, password, workerPages, docType);
-    if (openStatus == Model::OpenStatus::NeedsPassword)
-        return Okular::Document::OpenNeedsPassword;
-    if (openStatus != Model::OpenStatus::Success)
-        return Okular::Document::OpenError;
+    const auto opened = m_worker.openData(fileData, password, workerPages, docType);
+    if (!opened)
+        return opened.error().code == Model::ErrorCode::PasswordRequired ? Okular::Document::OpenNeedsPassword
+                                                                         : Okular::Document::OpenError;
 
     // Keep in-memory documents for the same restart path used by file sources.
     m_document.sourcePath.clear();
@@ -1021,11 +1019,10 @@ void Main::applyOcrResult(int page, std::vector<Model::TextBox> boxes, std::uint
     }
     QMutexLocker locker(userMutex());
     auto* target = m_okularPages.at(page);
-    bool success = false;
-    const auto native = m_paperboxClient.getTextBoxesForPage(page, dpi().width(), dpi().height(), true, &success);
-    if (!success)
+    const auto native = m_paperboxClient.extractPageText(page, dpi().width(), dpi().height(), true);
+    if (!native)
         return;
-    auto* textPage = Conversion::mergedTextPage(native, target->width(), target->height(), boxes);
+    auto* textPage = Conversion::mergedTextPage(*native, target->width(), target->height(), boxes);
     target->setTextPage(textPage);
     Q_EMIT signalTextGenerationDone(target, textPage);
     if (!boxes.empty() && notifyCompletion && ocrSettings().notify)
@@ -1049,14 +1046,14 @@ bool Main::reopenWorkerDocument(bool markFormChangesDirty)
     // so any failure here leaves the UI and availability state unchanged.
     QList<Plugin::WorkerClient::PageInfo> pages;
     refreshPaperColor();
-    if (!m_paperboxClient.setSettings(m_settings.documentSettings(m_paperColorRgb))) {
+    if (!m_paperboxClient.applySettings(m_settings.documentSettings(m_paperColorRgb))) {
         Log::write(Log::Level::Warning, LogComponent, "failed to apply settings after worker restart");
         return false;
     }
-    const auto openStatus = m_document.sourcePath.isEmpty()
+    const auto opened = m_document.sourcePath.isEmpty()
         ? m_worker.openData(m_document.sourceData, m_document.password, pages, m_document.type)
         : m_worker.open(m_document.sourcePath, m_document.password, pages, m_document.type);
-    if (openStatus != Model::OpenStatus::Success) {
+    if (!opened) {
         Log::write(Log::Level::Warning, LogComponent, "failed to reopen document after worker restart");
         return false;
     }
@@ -1591,33 +1588,33 @@ Okular::TextPage* Main::textPage(Okular::TextRequest* request)
     if (Model::isReflowableDocument(m_document.type)) {
         if (!workerReady())
             return nullptr;
-        const std::vector<Model::TextBox> workerBoxes =
-            m_paperboxClient.getTextBoxesForPage(pageNum, dpi().width(), dpi().height(), /*skipAnnots=*/true);
+        const auto workerBoxes =
+            m_paperboxClient.extractPageText(pageNum, dpi().width(), dpi().height(), /*skipAnnots=*/true)
+                .value_or(std::vector<Model::TextBox> { });
         return finish(Conversion::textPage(workerBoxes, request->page()->width(), request->page()->height()));
     }
 
     // Image OCR is additive: native text stays available while recognition runs.
     // Both cached and fresh results use the same merge with the current native layer.
     if (workerReady()) {
-        bool success = false;
-        const std::vector<Model::TextBox> workerBoxes =
-            m_paperboxClient.getTextBoxesForPage(pageNum, dpi().width(), dpi().height(), /*skipAnnots=*/true, &success);
-        if (!success)
+        const auto workerBoxes =
+            m_paperboxClient.extractPageText(pageNum, dpi().width(), dpi().height(), /*skipAnnots=*/true);
+        if (!workerBoxes)
             return nullptr;
         if (m_defaultLayerVisibility.load()) {
             if (const auto ready = m_ocrController->takeReady(pageNum)) {
                 return finish(Conversion::mergedTextPage(
-                    workerBoxes, request->page()->width(), request->page()->height(), *ready));
+                    *workerBoxes, request->page()->width(), request->page()->height(), *ready));
             }
         }
         QMetaObject::invokeMethod(
             this,
-            [this, pageNum, revision, nativeTextBoxCount = workerBoxes.size()] {
+            [this, pageNum, revision, nativeTextBoxCount = workerBoxes->size()] {
                 if (revision == m_layerRevision.load())
                     observeOcrFocus(Plugin::OCR::NativeTextObservation { pageNum, nativeTextBoxCount });
             },
             Qt::QueuedConnection);
-        return finish(Conversion::textPage(workerBoxes, request->page()->width(), request->page()->height()));
+        return finish(Conversion::textPage(*workerBoxes, request->page()->width(), request->page()->height()));
     }
     return nullptr;
 }

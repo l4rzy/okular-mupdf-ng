@@ -82,7 +82,7 @@ bool supportsExport(const std::vector<Model::OutputFormatInfo>& formats, const E
 Okular::ExportFormat::List Main::exportFormats() const
 {
     Okular::ExportFormat::List formats { Okular::ExportFormat::standardFormat(Okular::ExportFormat::PlainText) };
-    if (const auto available = m_paperboxClient.outputFormats()) {
+    if (const auto available = m_paperboxClient.queryOutputFormats()) {
         for (const auto& action : WorkerExports) {
             if (!supportsExport(*available, action))
                 continue;
@@ -111,7 +111,7 @@ bool Main::exportTo(const QString& fileName, const Okular::ExportFormat& format)
 {
     if (!workerReady())
         return false;
-    const auto available = m_paperboxClient.outputFormats();
+    const auto available = m_paperboxClient.queryOutputFormats();
     if (!available)
         return false;
     for (const auto& action : WorkerExports) {
@@ -166,12 +166,10 @@ bool Main::exportTo(const QString& fileName, const Okular::ExportFormat& format)
     for (int page = 0; page < pageCount; ++page) {
         if (!workerReady())
             return false;
-        bool extracted = false;
-        const auto boxes =
-            m_paperboxClient.getTextBoxesForPage(page, dpi().width(), dpi().height(), /*skipAnnots=*/true, &extracted);
-        if (!extracted)
+        const auto boxes = m_paperboxClient.extractPageText(page, dpi().width(), dpi().height(), /*skipAnnots=*/true);
+        if (!boxes)
             return false;
-        stream << Conversion::plainText(boxes);
+        stream << Conversion::plainText(*boxes);
         if (page + 1 < pageCount)
             stream << QLatin1Char('\n');
         if (stream.status() != QTextStream::Ok)

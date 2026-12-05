@@ -187,13 +187,11 @@ qsizetype openDocument(Mu::Plugin::WorkerClient& client,
 {
     QList<Mu::Model::PageInfo> openedPages;
     QList<Mu::Model::PageInfo>& pages = pageInfo ? *pageInfo : openedPages;
-    const auto status = client.open(file, password, pages, type);
-    if (status == Mu::Model::OpenStatus::NeedsPassword) {
-        reportError(QStringLiteral("document needs a password (--password)"));
-        return -1;
-    }
-    if (status != Mu::Model::OpenStatus::Success) {
-        reportError(QStringLiteral("could not open %1").arg(file));
+    const auto opened = client.open(file, password, pages, type);
+    if (!opened) {
+        reportError(opened.error().code == Mu::Model::ErrorCode::PasswordRequired
+                        ? QStringLiteral("document needs a password (--password)")
+                        : QStringLiteral("could not open %1").arg(file));
         return -1;
     }
     return pages.size();
@@ -244,22 +242,22 @@ int runOcr(Mu::Plugin::WorkerClient& client, const OcrOptions& options)
         return ExitTimeout;
     }
 
-    const Mu::Model::OcrResult result = client.paperboxClient().ocrResult(*jobId);
-    if (result.status != Mu::Model::OcrStatus::Success) {
+    const auto result = client.paperboxClient().takeOcrResult(*jobId);
+    if (!result || result->status != Mu::Model::OcrStatus::Success) {
         reportError(QStringLiteral("OCR failed"));
         return ExitJobFailed;
     }
     // Text-only lines, one per box in worker order; embedded line breaks are
     // flattened so the output stays one line per box.
     QString recognized;
-    for (const auto& box : result.boxes) {
+    for (const auto& box : result->boxes) {
         QString line = QString::fromStdString(box.text);
         line.replace(QLatin1Char('\n'), QLatin1Char(' '));
         line.replace(QLatin1Char('\r'), QLatin1Char(' '));
         recognized += line;
     }
     const QString recognizedCount =
-        plural(static_cast<int>(result.boxes.size()), QStringLiteral("text box"), QStringLiteral("text boxes"));
+        plural(static_cast<int>(result->boxes.size()), QStringLiteral("text box"), QStringLiteral("text boxes"));
     if (output.isEmpty() || output == QLatin1String("-")) {
         out() << recognized;
         ok(QStringLiteral("Recognized %1 on page %2").arg(recognizedCount).arg(options.page));
@@ -308,7 +306,7 @@ int runExportDocument(Mu::Plugin::WorkerClient& client, const ExportOptions& opt
         return ExitJobFailed;
     }
     if (options.useLayout) {
-        if (!client.paperboxClient().setSettings(readLayoutConfig())) {
+        if (!client.paperboxClient().applySettings(readLayoutConfig())) {
             reportError(QStringLiteral("failed to apply ePUB layout settings"));
             return ExitJobFailed;
         }
@@ -319,7 +317,7 @@ int runExportDocument(Mu::Plugin::WorkerClient& client, const ExportOptions& opt
     const qsizetype pageCount = openDocument(client, file, QString::fromStdString(options.shared.password), type);
     if (pageCount < 0)
         return ExitJobFailed;
-    const auto formats = client.paperboxClient().outputFormats();
+    const auto formats = client.paperboxClient().queryOutputFormats();
     std::string error;
     if (!formats
         || !Mu::Model::findExportProfile(

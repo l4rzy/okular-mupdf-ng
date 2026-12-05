@@ -387,7 +387,7 @@ private slots:
         QVERIFY(backend.start(QStringLiteral(WORKER_BUILD_PATH)));
         const QString path = QStringLiteral(TEST_SIGNATURE_PDF_DIR "/pdfreference1.0.pdf");
         QList<Mu::Model::PageInfo> pages;
-        QCOMPARE(backend.open(path, { }, pages), Mu::Model::OpenStatus::Success);
+        QVERIFY(backend.open(path, { }, pages).has_value());
         QTemporaryDir output;
         QVERIFY(output.isValid());
         const QString signedPath = output.filePath(QStringLiteral("signed.pdf"));
@@ -399,7 +399,7 @@ private slots:
                                          { },
                                          signedPath);
         QVERIFY2(result.result == Mu::Model::SigningResult::Success, result.details.c_str());
-        QCOMPARE(backend.open(signedPath, { }, pages), Mu::Model::OpenStatus::Success);
+        QVERIFY(backend.open(signedPath, { }, pages).has_value());
         backend.validateSignatures(pages, false);
         const auto findSignedField = [](const Mu::Model::PageInfo& page) {
             return std::find_if(page.signatureFields.begin(), page.signatureFields.end(), [](const auto& field) {
@@ -417,7 +417,7 @@ private slots:
         QByteArray tampered = signedSource.readAll();
         QVERIFY(tampered.startsWith("%PDF-1.") && tampered.size() > 7);
         tampered[7] = tampered[7] == '7' ? '6' : '7';
-        QCOMPARE(backend.openData(tampered, { }, pages), Mu::Model::OpenStatus::Success);
+        QVERIFY(backend.openData(tampered, { }, pages).has_value());
         backend.validateSignatures(pages, false);
         const auto invalidField = findSignedField(pages.front());
         QVERIFY(invalidField != pages.front().signatureFields.end());

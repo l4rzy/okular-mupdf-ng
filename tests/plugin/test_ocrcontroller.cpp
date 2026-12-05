@@ -74,7 +74,7 @@ private Q_SLOTS:
         Mu::Plugin::WorkerClient backend;
         QVERIFY(backend.start(QStringLiteral(WORKER_BUILD_PATH)));
         QList<Mu::Plugin::WorkerClient::PageInfo> pages;
-        QCOMPARE(backend.open(path, { }, pages), Mu::Model::OpenStatus::Success);
+        QVERIFY(backend.open(path, { }, pages).has_value());
         QCOMPARE(pages.size(), 3);
         backend.commitSessionReady();
         Mu::Plugin::OCR::Config config;
@@ -135,7 +135,7 @@ private Q_SLOTS:
         Mu::Plugin::WorkerClient backend;
         QVERIFY(backend.start(QStringLiteral(WORKER_BUILD_PATH)));
         QList<Mu::Plugin::WorkerClient::PageInfo> pages;
-        QCOMPARE(backend.open(QStringLiteral(TEST_PDF_PATH), { }, pages), Mu::Model::OpenStatus::Success);
+        QVERIFY(backend.open(QStringLiteral(TEST_PDF_PATH), { }, pages).has_value());
         backend.commitSessionReady();
         QVERIFY(backend.operational());
         Mu::Plugin::OCR::Config config;
