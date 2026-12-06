@@ -22,6 +22,11 @@
 
 A MuPDF-based **secure**[^security] and **fast**[^speed] backend for Okular. Document rendering is moved to an isolated and hardened worker process. This reduces the impact of MuPDF vulnerabilities while keeping Okular's desktop integration seamless. Supports PDF, ePUB, legacy MOBI, DRM-free AZW3 and single-container KFX books, and XPS/OpenXPS.
 
+**Built on [Paperbox](https://github.com/l4rzy/paperbox).** This project is the
+Okular and Qt integration layer; Paperbox provides the native host, sandboxed
+worker, IPC, caches, and document engines. Paperbox is pinned as a git submodule
+for reproducible builds and maintained in its own repository.
+
 [![Screenshot](docs/assets/screenshot.png)](https://l4rzy.github.io/okular-mupdf-ng/#demo)
 
 ---
@@ -44,10 +49,12 @@ Okular is an amazing piece of software: it's packed with good features; it's als
 
 ## Architecture
 
-The document engine runs in an isolated worker process, where potentially unsafe
-documents are parsed and rendered. See [ARCHITECTURE.md](ARCHITECTURE.md) for
-component responsibilities, IPC, shared rendering buffers, sandboxing, caches,
-and the source-tree layout.
+[Paperbox](https://github.com/l4rzy/paperbox) is the native core. Its host
+library runs inside Okular's process, and its sandboxed worker parses and
+renders potentially unsafe documents out of process. This project adds the
+Okular generator, configuration UI, CLI, and Qt adapters over that runtime. See
+[ARCHITECTURE.md](ARCHITECTURE.md) for component responsibilities, IPC, shared
+rendering buffers, sandboxing, caches, and the source-tree layout.
 
 ---
 
@@ -100,8 +107,9 @@ See [SECURITY.md](SECURITY.md) for the security contact.
 
 ## Credits
 
-This project learned from amazing projects below
+This project is built on Paperbox and learned from the amazing projects below.
 
+- [Paperbox](https://github.com/l4rzy/paperbox) - Native host, sandboxed worker, IPC, caches, and document engines
 - [Okular Poppler Backend](https://invent.kde.org/graphics/okular/-/tree/master/generators/poppler) - Okular integration
 - [SumatraPDF](https://github.com/sumatrapdfreader/sumatrapdf) - MuPDF API usage
 - [Zathura](https://github.com/pwmt/zathura) - Seccomp rules
