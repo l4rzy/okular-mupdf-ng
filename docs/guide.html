@@ -90,14 +90,19 @@
       <pre><code>mupdfng-cli sandbox
 mupdfng-cli sandbox --json</code></pre>
       <p>Example output when Bubblewrap is enabled:</p>
-      <pre><code>Sandbox: linux profile=paperbox.linux.bwrap.v1 isolation=full
-  linux.no_new_privileges: enforced required=1 version=
-  linux.namespaces: enforced required=1 version=
-    Namespaces inherited from Bubblewrap launcher
-  linux.resource_limits: enforced required=1 version=
-  linux.landlock: enforced required=1 version=10
-  linux.seccomp: enforced required=1 version=
-  linux.mdwe: enforced required=0 version=</code></pre>
+      <pre><code>Sandbox: linux
+|- profile: paperbox.linux.bwrap.v1
+|- isolation: full
+|- protections
+|  |- linux.no_new_privileges: enforced required  process
+|  |- linux.namespaces:        enforced required  process
+|  |  `- inherited from bubblewrap launcher
+|  |- linux.resource_limits:   enforced required  resources
+|  |- linux.landlock:          enforced required  filesystem version=10
+|  |- linux.seccomp:           enforced required  syscall
+|  `- linux.mdwe:              enforced optional  memory
+|- diagnostics: none
+`- result: fully hardened (5/5 required protections enforced)</code></pre>
       <p>On Linux, install Bubblewrap and start Okular or the CLI with
         <code>PAPERBOX_SANDBOX=bwrap</code> to use the Bubblewrap profile.
         For example, run <code>PAPERBOX_SANDBOX=bwrap mupdfng-cli sandbox</code>.
@@ -106,7 +111,8 @@ mupdfng-cli sandbox --json</code></pre>
         <code>paperbox.linux.v1</code> profile. The Landlock version and
         protection states depend on the host.</p>
       <p>The report includes the platform, profile, isolation level, individual
-        protections, and diagnostics. The native Linux profile requires
+        protections with their category and requirement, a result line, and
+        diagnostics. The native Linux profile requires
         no-new-privileges, namespaces, resource limits, Landlock, and seccomp;
         memory protection is optional. The Bubblewrap profile reports inherited namespaces and uses the
         launcher&rsquo;s filesystem isolation. JSON includes per-protection

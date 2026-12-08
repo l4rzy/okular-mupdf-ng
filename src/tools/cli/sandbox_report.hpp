@@ -7,8 +7,10 @@
 #include <paperbox/model/sandbox_status.hpp>
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdio>
 #include <ostream>
+#include <string>
 #include <string_view>
 
 namespace Mu::Cli {
@@ -106,16 +108,74 @@ inline std::string escapeJsonString(const std::string& value)
 
 inline void printSandboxStatusHuman(std::ostream& out, const paperbox::model::SandboxStatus& status)
 {
-    out << "Sandbox: " << status.platform << " profile=" << status.profile << " isolation=" << isolationName(status)
-        << "\n";
+    const std::string_view isolation = isolationName(status);
+    const auto branch = [](bool last) {
+        return last ? "`- " : "|- ";
+    };
+    const auto indent = [](bool last) {
+        return last ? "   " : "|  ";
+    };
+
+    out << "Sandbox: " << status.platform << '\n'
+        << "|- profile: " << status.profile << '\n'
+        << "|- isolation: " << isolation << '\n';
+
+    std::size_t idWidth = 0;
+    std::size_t stateWidth = 0;
+    std::size_t requiredCount = 0;
+    std::size_t enforcedCount = 0;
     for (const auto& protection : status.protections) {
-        out << "  " << protection.id << ": " << protectionStateName(protection.state)
-            << " required=" << protection.required << " version=" << protection.version << "\n";
-        if (!protection.diagnostic.empty())
-            out << "    " << protection.diagnostic << "\n";
+        idWidth = std::max(idWidth, protection.id.size());
+        stateWidth = std::max(stateWidth, protectionStateName(protection.state).size());
+        if (protection.required) {
+            ++requiredCount;
+            if (protection.state == paperbox::model::ProtectionState::Enforced)
+                ++enforcedCount;
+        }
     }
-    for (const auto& diagnostic : status.diagnostics)
-        out << "  " << diagnostic << "\n";
+
+    out << "|- protections";
+    if (status.protections.empty())
+        out << ": none\n";
+    else {
+        out << '\n';
+        for (std::size_t i = 0; i < status.protections.size(); ++i) {
+            const auto& protection = status.protections[i];
+            const bool last = i + 1 == status.protections.size();
+            const std::string_view state = protectionStateName(protection.state);
+            out << "|  " << branch(last) << protection.id << ':' << std::string(idWidth - protection.id.size() + 1, ' ')
+                << state << std::string(stateWidth - state.size() + 1, ' ')
+                << (protection.required ? "required" : "optional") << "  "
+                << protectionCategoryName(protection.category);
+            if (!protection.version.empty())
+                out << " version=" << protection.version;
+            out << '\n';
+            if (!protection.diagnostic.empty())
+                out << "|  " << indent(last) << "`- " << protection.diagnostic << '\n';
+        }
+    }
+
+    out << "|- diagnostics";
+    if (status.diagnostics.empty())
+        out << ": none\n";
+    else {
+        out << '\n';
+        for (std::size_t i = 0; i < status.diagnostics.size(); ++i)
+            out << "|  " << branch(i + 1 == status.diagnostics.size()) << status.diagnostics[i] << '\n';
+    }
+
+    std::string_view verdict = isolation;
+    if (isolation == "full")
+        verdict = "fully hardened";
+    else if (isolation == "none")
+        verdict = "unconfined";
+    out << "`- result: ";
+    if (isolation == "unknown")
+        out << "unknown\n";
+    else if (requiredCount == 0)
+        out << verdict << " (no required protections reported)\n";
+    else
+        out << verdict << " (" << enforcedCount << '/' << requiredCount << " required protections enforced)\n";
     out.flush();
 }
 

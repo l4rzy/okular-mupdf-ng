@@ -21,7 +21,7 @@ private slots:
     {
         QTest::addColumn<QString>("diagnostic");
         QTest::newRow("empty") << QString();
-        QTest::newRow("inherited") << QStringLiteral("Namespaces inherited from Bubblewrap launcher");
+        QTest::newRow("inherited") << QStringLiteral("inherited from bubblewrap launcher");
     }
 
     void printsProtectionDiagnostic()
@@ -41,13 +41,19 @@ private slots:
         };
         std::ostringstream output;
         printSandboxStatusHuman(output, status);
-        const std::string expectedDiagnostic = diagnostic.isEmpty() ? "" : "    " + diagnostic.toStdString() + "\n";
+        const std::string expectedDiagnostic =
+            diagnostic.isEmpty() ? "" : "|  |  `- " + diagnostic.toStdString() + "\n";
         QCOMPARE(output.str(),
-                 "Sandbox: linux profile=profile.v1 isolation=full\n"
-                 "  linux.namespaces: enforced required=1 version=\n"
+                 "Sandbox: linux\n"
+                 "|- profile: profile.v1\n"
+                 "|- isolation: full\n"
+                 "|- protections\n"
+                 "|  |- linux.namespaces:      enforced required  process\n"
                      + expectedDiagnostic
-                     + "  linux.resource_limits: enforced required=1 version=\n"
-                       "  general diagnostic\n");
+                     + "|  `- linux.resource_limits: enforced required  resources\n"
+                       "|- diagnostics\n"
+                       "|  `- general diagnostic\n"
+                       "`- result: fully hardened (2/2 required protections enforced)\n");
     }
 
     void printsIsolation_data()
@@ -109,7 +115,7 @@ private slots:
 
         std::ostringstream human;
         printSandboxStatusHuman(human, status);
-        QVERIFY(human.str().contains(" isolation=" + expected.toStdString() + "\n"));
+        QVERIFY(human.str().contains("|- isolation: " + expected.toStdString() + "\n"));
 
         std::ostringstream json;
         printSandboxStatusJson(json, status);

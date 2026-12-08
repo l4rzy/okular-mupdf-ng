@@ -78,7 +78,7 @@ private slots:
             QCOMPARE(report.value("platform").toString(), QStringLiteral("linux"));
             QCOMPARE(report.value("profile").toString(), profile);
             QVERIFY(report.value("diagnostics").isArray());
-            QVERIFY(!report.value("diagnostics").toArray().contains("Namespaces inherited from Bubblewrap launcher"));
+            QVERIFY(!report.value("diagnostics").toArray().contains("inherited from bubblewrap launcher"));
             QStringList ids;
             for (const auto& entry : report.value("protections").toArray()) {
                 const auto protection = entry.toObject();
@@ -87,25 +87,23 @@ private slots:
                 QVERIFY(protection.value("diagnostic").isString());
                 if (protection.value("id") == "linux.namespaces") {
                     QCOMPARE(protection.value("diagnostic").toString(),
-                             wrapped ? QStringLiteral("Namespaces inherited from Bubblewrap launcher") : QString());
+                             wrapped ? QStringLiteral("inherited from bubblewrap launcher") : QString());
                 }
             }
             QVERIFY(ids.contains("linux.seccomp"));
             const auto isolation = report.value("isolation").toString();
             QCOMPARE(cli.exitCode(), isolation == "full" ? 0 : isolation == "degraded" ? 1 : 2);
         } else {
-            QVERIFY(output.startsWith("Sandbox: linux profile=" + profile.toUtf8()));
+            QVERIFY(output.startsWith("Sandbox: linux\n"));
+            QVERIFY(output.contains(QByteArray("|- profile: ") + profile.toUtf8()));
             QVERIFY(output.contains("linux.seccomp:"));
-            QCOMPARE(output.contains("Namespaces inherited from Bubblewrap launcher"), wrapped);
-            if (wrapped) {
-                QVERIFY(output.contains("  linux.namespaces: enforced required=1 version=\n"
-                                        "    Namespaces inherited from Bubblewrap launcher\n"
-                                        "  linux.resource_limits:"));
-            }
+            QVERIFY(output.contains("required"));
+            QVERIFY(output.contains("`- result: "));
+            QCOMPARE(output.contains("inherited from bubblewrap launcher"), wrapped);
             QCOMPARE(cli.exitCode(),
-                     output.contains("isolation=full")           ? 0
-                         : output.contains("isolation=degraded") ? 1
-                                                                 : 2);
+                     output.contains("|- isolation: full")           ? 0
+                         : output.contains("|- isolation: degraded") ? 1
+                                                                     : 2);
         }
     }
 
