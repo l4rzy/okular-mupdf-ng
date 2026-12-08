@@ -707,7 +707,7 @@ msgid "Valid until:"
 msgstr ""
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:112
-msgid "RSA 2048"
+msgid "RSA 2048 (legacy)"
 msgstr ""
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:113
@@ -719,24 +719,28 @@ msgid "RSA 4096"
 msgstr ""
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:115
-msgid "ECDSA P-256"
+msgid "ECDSA P-256 (legacy)"
 msgstr ""
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:116
+msgid "ECDSA P-384"
+msgstr ""
+
+#: src/generator/config/certmanager/self_signed_dialog.cpp:119
 msgid "Choose the signing key for the new certificate."
 msgstr ""
 
-#: src/generator/config/certmanager/self_signed_dialog.cpp:117
+#: src/generator/config/certmanager/self_signed_dialog.cpp:120
 msgid "Signing key:"
 msgstr ""
 
-#: src/generator/config/certmanager/self_signed_dialog.cpp:121
+#: src/generator/config/certmanager/self_signed_dialog.cpp:124
 msgid ""
 "Also grants S/MIME trust in this NSS database. Other users must trust your "
 "certificate separately."
 msgstr ""
 
-#: src/generator/config/certmanager/self_signed_dialog.cpp:127
+#: src/generator/config/certmanager/self_signed_dialog.cpp:130
 msgid "Create"
 msgstr ""
 

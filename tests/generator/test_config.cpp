@@ -333,24 +333,29 @@ private slots:
         using Mu::Plugin::Crypto::CertificateDatabase::SigningKey;
         QTest::addColumn<int>("index");
         QTest::addColumn<int>("key");
-        QTest::newRow("RSA-2048") << 0 << static_cast<int>(SigningKey::Rsa2048);
-        QTest::newRow("RSA-3072") << 1 << static_cast<int>(SigningKey::Rsa3072);
-        QTest::newRow("RSA-4096") << 2 << static_cast<int>(SigningKey::Rsa4096);
-        QTest::newRow("ECDSA-P256") << 3 << static_cast<int>(SigningKey::EcdsaP256);
-        QTest::newRow("ECDSA-P384") << 4 << static_cast<int>(SigningKey::EcdsaP384);
+        QTest::addColumn<bool>("legacy");
+        QTest::newRow("RSA-2048") << 0 << static_cast<int>(SigningKey::Rsa2048) << true;
+        QTest::newRow("RSA-3072") << 1 << static_cast<int>(SigningKey::Rsa3072) << false;
+        QTest::newRow("RSA-4096") << 2 << static_cast<int>(SigningKey::Rsa4096) << false;
+        QTest::newRow("ECDSA-P256") << 3 << static_cast<int>(SigningKey::EcdsaP256) << true;
+        QTest::newRow("ECDSA-P384") << 4 << static_cast<int>(SigningKey::EcdsaP384) << false;
     }
 
     void selectsSigningKey()
     {
         QFETCH(int, index);
         QFETCH(int, key);
+        QFETCH(bool, legacy);
         Mu::Generator::SelfSignedCertificateDialog dialog(QStringLiteral("test-db"));
         auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("signingKey"));
         QVERIFY(combo);
         QCOMPARE(combo->count(), 5);
-        QCOMPARE(dialog.certificateOptions().signingKey, Mu::Plugin::Crypto::CertificateDatabase::SigningKey::Rsa2048);
+        QCOMPARE(dialog.certificateOptions().signingKey, Mu::Plugin::Crypto::CertificateDatabase::SigningKey::Rsa3072);
+        QVERIFY(!combo->currentText().endsWith(QStringLiteral("(legacy)")));
         combo->setCurrentIndex(index);
         QCOMPARE(static_cast<int>(dialog.certificateOptions().signingKey), key);
+        QCOMPARE(combo->itemText(index).endsWith(QStringLiteral("(legacy)")), legacy);
+        QVERIFY(combo->itemData(index, Qt::ToolTipRole).toString().isEmpty());
         QVERIFY(!combo->toolTip().isEmpty());
         for (const auto& line : combo->toolTip().split(QLatin1Char('\n')))
             QVERIFY(line.toUcs4().size() <= 80);

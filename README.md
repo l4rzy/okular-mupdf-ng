@@ -66,7 +66,7 @@ rendering buffers, sandboxing, caches, and the source-tree layout.
 | **Smart Document Theming** | Default, Twilight, Dusk, and Dark viewing themes for all supported formats | ✓ | ✗ (Accessibility color modes) |
 | **OCR for PDF** | Built-in Tesseract page OCR engine | ✓ | ✗ |
 | **ePUB/MOBI customisation** | Custom CSS, Page size, Font size, Font family | ✓ | ✗ (Font size only) |
-| **Certificate Manager** | NSS certificate manager; manage trust and generate RSA and ECDSA P-256/P-384 signing certificates | ✓ | ✗ (Cert listing only) |
+| **Certificate Manager** | NSS certificate manager; manage trust and generate RSA/ECDSA signing certificates (RSA 2048 and P-256 marked legacy) | ✓ | ✗ (Cert listing only) |
 | **Link Preview** | Preview internal link destinations on hover | ✓ | ✗ |
 | **XFDF annotations** | Import and export PDF annotations | ✓ | ✗ |
 | **Flattened PDF export** | Bake annotations and form fields into PDF page content | ✓ | ✗ |

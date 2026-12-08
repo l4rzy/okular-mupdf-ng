@@ -746,8 +746,8 @@ msgid "Valid until:"
 msgstr "Có hiệu lực đến:"
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:112
-msgid "RSA 2048"
-msgstr "RSA 2048"
+msgid "RSA 2048 (legacy)"
+msgstr "RSA 2048 (cũ)"
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:113
 msgid "RSA 3072"
@@ -758,18 +758,22 @@ msgid "RSA 4096"
 msgstr "RSA 4096"
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:115
-msgid "ECDSA P-256"
-msgstr "ECDSA P-256"
+msgid "ECDSA P-256 (legacy)"
+msgstr "ECDSA P-256 (cũ)"
 
 #: src/generator/config/certmanager/self_signed_dialog.cpp:116
+msgid "ECDSA P-384"
+msgstr "ECDSA P-384"
+
+#: src/generator/config/certmanager/self_signed_dialog.cpp:119
 msgid "Choose the signing key for the new certificate."
 msgstr "Chọn khóa ký cho chứng chỉ mới."
 
-#: src/generator/config/certmanager/self_signed_dialog.cpp:117
+#: src/generator/config/certmanager/self_signed_dialog.cpp:120
 msgid "Signing key:"
 msgstr "Khóa ký:"
 
-#: src/generator/config/certmanager/self_signed_dialog.cpp:121
+#: src/generator/config/certmanager/self_signed_dialog.cpp:124
 msgid ""
 "Also grants S/MIME trust in this NSS database. Other users must trust your "
 "certificate separately."
@@ -777,7 +781,7 @@ msgstr ""
 "Đồng thời cấp sự tin cậy cho S/MIME trong cơ sở dữ liệu NSS này. Người dùng "
 "khác phải tự xác nhận tin cậy chứng chỉ của bạn."
 
-#: src/generator/config/certmanager/self_signed_dialog.cpp:127
+#: src/generator/config/certmanager/self_signed_dialog.cpp:130
 msgid "Create"
 msgstr "Tạo"
 

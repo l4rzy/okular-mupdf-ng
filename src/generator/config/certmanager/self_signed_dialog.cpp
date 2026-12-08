@@ -109,11 +109,13 @@ SelfSignedCertificateDialog::SelfSignedCertificateDialog(QString databasePath, Q
     addValueRow(i18n("Valid until:"), m_validUntil);
     using Plugin::Crypto::CertificateDatabase::SigningKey;
     m_signingKey->setObjectName(QStringLiteral("signingKey"));
-    m_signingKey->addItem(i18n("RSA 2048"), static_cast<int>(SigningKey::Rsa2048));
+    m_signingKey->addItem(i18n("RSA 2048 (legacy)"), static_cast<int>(SigningKey::Rsa2048));
     m_signingKey->addItem(i18n("RSA 3072"), static_cast<int>(SigningKey::Rsa3072));
     m_signingKey->addItem(i18n("RSA 4096"), static_cast<int>(SigningKey::Rsa4096));
-    m_signingKey->addItem(i18n("ECDSA P-256"), static_cast<int>(SigningKey::EcdsaP256));
+    m_signingKey->addItem(i18n("ECDSA P-256 (legacy)"), static_cast<int>(SigningKey::EcdsaP256));
     m_signingKey->addItem(i18n("ECDSA P-384"), static_cast<int>(SigningKey::EcdsaP384));
+    // Default to a non-legacy key; RSA 3072 is the second item above.
+    m_signingKey->setCurrentIndex(1);
     m_signingKey->setToolTip(Config::wrapToolTip(i18n("Choose the signing key for the new certificate.")));
     addValueRow(i18n("Signing key:"), m_signingKey);
     m_trustForVerification->setObjectName(QStringLiteral("trustForVerification"));
