@@ -337,6 +337,7 @@ private slots:
         QTest::newRow("RSA-3072") << 1 << static_cast<int>(SigningKey::Rsa3072);
         QTest::newRow("RSA-4096") << 2 << static_cast<int>(SigningKey::Rsa4096);
         QTest::newRow("ECDSA-P256") << 3 << static_cast<int>(SigningKey::EcdsaP256);
+        QTest::newRow("ECDSA-P384") << 4 << static_cast<int>(SigningKey::EcdsaP384);
     }
 
     void selectsSigningKey()
@@ -346,7 +347,7 @@ private slots:
         Mu::Generator::SelfSignedCertificateDialog dialog(QStringLiteral("test-db"));
         auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("signingKey"));
         QVERIFY(combo);
-        QCOMPARE(combo->count(), 4);
+        QCOMPARE(combo->count(), 5);
         QCOMPARE(dialog.certificateOptions().signingKey, Mu::Plugin::Crypto::CertificateDatabase::SigningKey::Rsa2048);
         combo->setCurrentIndex(index);
         QCOMPARE(static_cast<int>(dialog.certificateOptions().signingKey), key);

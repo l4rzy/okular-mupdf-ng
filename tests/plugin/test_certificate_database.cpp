@@ -322,6 +322,7 @@ private slots:
         QTest::newRow("RSA-3072") << static_cast<int>(SigningKey::Rsa3072) << 3072;
         QTest::newRow("RSA-4096") << static_cast<int>(SigningKey::Rsa4096) << 4096;
         QTest::newRow("ECDSA-P256") << static_cast<int>(SigningKey::EcdsaP256) << 256;
+        QTest::newRow("ECDSA-P384") << static_cast<int>(SigningKey::EcdsaP384) << 384;
     }
 
     void createsSelfSignedCertificate()
@@ -329,6 +330,12 @@ private slots:
         using namespace Mu::Plugin::Crypto::CertificateDatabase;
         QFETCH(int, signingKey);
         QFETCH(int, bits);
+        const bool ec = bits == 256 || bits == 384;
+        SECOidTag expectedSignatureAlgorithm = SEC_OID_PKCS1_SHA256_WITH_RSA_ENCRYPTION;
+        if (bits == 256)
+            expectedSignatureAlgorithm = SEC_OID_ANSIX962_ECDSA_SHA256_SIGNATURE;
+        else if (bits == 384)
+            expectedSignatureAlgorithm = SEC_OID_ANSIX962_ECDSA_SHA384_SIGNATURE;
         ::Mu::Plugin::Crypto::CertificateDatabase::SelfSignedCertificateOptions options;
         options.signingKey = static_cast<SigningKey>(signingKey);
         options.nickname = QStringLiteral("okular-mupdf-generated-%1").arg(signingKey);
@@ -353,9 +360,9 @@ private slots:
         QCOMPARE(certificate->certificate.issuerDistinguishedName, certificate->certificate.subjectDistinguishedName);
 
         QCOMPARE(certificate->certificate.publicKeyStrength, bits);
-        QCOMPARE(certificate->certificate.publicKeyType,
-                 static_cast<std::int32_t>(bits == 256 ? Mu::Model::PublicKeyAlgorithm::Ec
-                                                       : Mu::Model::PublicKeyAlgorithm::Rsa));
+        QCOMPARE(
+            certificate->certificate.publicKeyType,
+            static_cast<std::int32_t>(ec ? Mu::Model::PublicKeyAlgorithm::Ec : Mu::Model::PublicKeyAlgorithm::Rsa));
         QByteArray keyIdBytes;
         paperbox::nss::NssSlot signingSlot(PK11_GetInternalKeySlot());
         QVERIFY(signingSlot);
@@ -370,14 +377,14 @@ private slots:
             QVERIFY(
                 CERT_VerifySignedDataWithPublicKeyInfo(&native->signatureWrap, &native->subjectPublicKeyInfo, nullptr)
                 == SECSuccess);
-            QCOMPARE(SECOID_GetAlgorithmTag(&native->signatureWrap.signatureAlgorithm),
-                     bits == 256 ? SEC_OID_ANSIX962_ECDSA_SHA256_SIGNATURE : SEC_OID_PKCS1_SHA256_WITH_RSA_ENCRYPTION);
-            if (bits == 256) {
+            QCOMPARE(SECOID_GetAlgorithmTag(&native->signatureWrap.signatureAlgorithm), expectedSignatureAlgorithm);
+            if (ec) {
                 paperbox::nss::NssPublicKey key(CERT_ExtractPublicKey(native.get()));
                 QVERIFY(key);
                 QCOMPARE(QByteArray(reinterpret_cast<const char*>(key->u.ec.DEREncodedParams.data),
                                     static_cast<int>(key->u.ec.DEREncodedParams.len)),
-                         QByteArray::fromHex("06082a8648ce3d030107"));
+                         bits == 256 ? QByteArray::fromHex("06082a8648ce3d030107")
+                                     : QByteArray::fromHex("06052b81040022"));
                 QCOMPARE(native->signatureWrap.signatureAlgorithm.parameters.len, 0U);
             }
         }
@@ -422,7 +429,7 @@ private slots:
         const auto invalidField = findSignedField(pages.front());
         QVERIFY(invalidField != pages.front().signatureFields.end());
         QCOMPARE(invalidField->signatureStatus,
-                 bits == 256 ? Mu::Model::SignatureStatus::DigestMismatch : Mu::Model::SignatureStatus::Invalid);
+                 ec ? Mu::Model::SignatureStatus::DigestMismatch : Mu::Model::SignatureStatus::Invalid);
 
         if (!QStandardPaths::findExecutable(QStringLiteral("openssl")).isEmpty()) {
             QTemporaryDir artifacts;
@@ -1125,7 +1132,7 @@ private slots:
     {
         QTest::addColumn<int>("key");
         QTest::newRow("negative") << -1;
-        QTest::newRow("unknown") << 4;
+        QTest::newRow("unknown") << 5;
         QTest::newRow("large") << 999;
     }
 

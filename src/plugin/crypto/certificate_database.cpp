@@ -412,6 +412,7 @@ bool checkSelfSignedOptions(const SelfSignedCertificateOptions& options,
     case SigningKey::Rsa3072:
     case SigningKey::Rsa4096:
     case SigningKey::EcdsaP256:
+    case SigningKey::EcdsaP384:
         break;
     default:
         setError(error, QStringLiteral("The signing key type is unsupported"));
@@ -497,6 +498,17 @@ QByteArray buildDistinguishedNameBytes(const SelfSignedCertificateOptions& optio
     return distinguishedName.join(QStringLiteral(", ")).toUtf8();
 }
 
+SECItem ecCurveParameters(SigningKey signingKey)
+{
+    // DER OBJECT IDENTIFIERs for prime256v1 (secp256r1 / NIST P-256) and
+    // secp384r1 (NIST P-384).
+    static constexpr unsigned char p256CurveBytes[] { 0x06, 0x08, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07 };
+    static constexpr unsigned char p384CurveBytes[] { 0x06, 0x05, 0x2b, 0x81, 0x04, 0x00, 0x22 };
+    if (signingKey == SigningKey::EcdsaP384)
+        return { siBuffer, const_cast<unsigned char*>(p384CurveBytes), sizeof(p384CurveBytes) };
+    return { siBuffer, const_cast<unsigned char*>(p256CurveBytes), sizeof(p256CurveBytes) };
+}
+
 bool generateSigningKeypair(
     SlotHandle& slot, SigningKey signingKey, PrivateKeyHandle* privateKey, PublicKeyHandle* publicKey, QString* error)
 {
@@ -507,10 +519,8 @@ bool generateSigningKeypair(
         rsaParameters.keySizeInBits = 3072;
     else if (signingKey == SigningKey::Rsa4096)
         rsaParameters.keySizeInBits = 4096;
-    // DER OBJECT IDENTIFIER for prime256v1 (secp256r1 / NIST P-256).
-    unsigned char curveBytes[] { 0x06, 0x08, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07 };
-    SECItem curveParameters { siBuffer, curveBytes, sizeof(curveBytes) };
-    const bool ec = signingKey == SigningKey::EcdsaP256;
+    const bool ec = signingKey == SigningKey::EcdsaP256 || signingKey == SigningKey::EcdsaP384;
+    SECItem curveParameters = ecCurveParameters(signingKey);
     SECKEYPublicKey* pubKey = nullptr;
     SECKEYPrivateKey* privKey =
         PK11_GenerateKeyPair(slot.get(),
@@ -555,10 +565,26 @@ bool addSelfSignedExtensions(CERTCertificate* certificate, QString* error)
     return true;
 }
 
+SECOidTag selfSignedSignatureAlgorithm(SigningKey signingKey)
+{
+    switch (signingKey) {
+    case SigningKey::EcdsaP256:
+        return SEC_OID_ANSIX962_ECDSA_SHA256_SIGNATURE;
+    case SigningKey::EcdsaP384:
+        return SEC_OID_ANSIX962_ECDSA_SHA384_SIGNATURE;
+    case SigningKey::Rsa2048:
+    case SigningKey::Rsa3072:
+    case SigningKey::Rsa4096:
+        return SEC_OID_PKCS1_SHA256_WITH_RSA_ENCRYPTION;
+    }
+    return SEC_OID_UNKNOWN;
+}
+
 bool encodeSignAndImport(SlotHandle& slot,
                          CertificateHandle& unsignedHandle,
                          PrivateKeyHandle& privateKey,
                          PublicKeyHandle& publicKey,
+                         SigningKey signingKey,
                          const QString& nickname,
                          bool trustForVerification,
                          QString* error)
@@ -570,11 +596,7 @@ bool encodeSignAndImport(SlotHandle& slot,
     SECAlgorithmID signatureAlgorithm { };
     SECItem derCertificate { siBuffer, nullptr, 0 };
     bool encoded = arena.get()
-        && SECOID_SetAlgorithmID(arena.get(),
-                                 &signatureAlgorithm,
-                                 privateKey->keyType == ecKey ? SEC_OID_ANSIX962_ECDSA_SHA256_SIGNATURE
-                                                              : SEC_OID_PKCS1_SHA256_WITH_RSA_ENCRYPTION,
-                                 nullptr)
+        && SECOID_SetAlgorithmID(arena.get(), &signatureAlgorithm, selfSignedSignatureAlgorithm(signingKey), nullptr)
             == SECSuccess;
     if (encoded) {
         unsignedHandle->signature = signatureAlgorithm;
@@ -991,8 +1013,14 @@ bool createSelfSignedCertificate(const QString& databasePath,
             error->append(keySuffix);
         return false;
     }
-    return encodeSignAndImport(
-        slot, unsignedHandle, privateKeyHandle, publicKeyHandle, nickname, options.trustForVerification, error);
+    return encodeSignAndImport(slot,
+                               unsignedHandle,
+                               privateKeyHandle,
+                               publicKeyHandle,
+                               options.signingKey,
+                               nickname,
+                               options.trustForVerification,
+                               error);
 }
 
 // =============================================================================

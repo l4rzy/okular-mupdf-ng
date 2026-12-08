@@ -46,7 +46,7 @@ bool importTrustedSigner(const QString& databasePath,
 /// Removes email-signing peer trust, preserving the certificate and its keys.
 bool removeSignerTrust(const QString& databasePath, const CertificateIdentity& identity, QString* error = nullptr);
 
-enum class SigningKey { Rsa2048, Rsa3072, Rsa4096, EcdsaP256 };
+enum class SigningKey { Rsa2048, Rsa3072, Rsa4096, EcdsaP256, EcdsaP384 };
 
 struct SelfSignedCertificateOptions {
     /// Persistent nickname used to identify the certificate in NSS.
