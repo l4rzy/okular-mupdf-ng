@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "plugin/worker_client.hpp"
 #include "plugin/caching/cache_root.hpp"
-#include <paperbox/logging.hpp>
 #include <paperbox/nss.hpp>
 
 #include <QFile>
@@ -66,17 +65,6 @@ bool WorkerClient::start(const QString& binaryPath, const QStringList& tessDataD
     for (const auto& directory : tessDataDirectories)
         options.tessDataDirectories.push_back(nativePath(directory));
     options.cacheRoot = Caching::cacheRoot();
-    const auto profile = qgetenv("MUPDFNG_WORKER_SANDBOX");
-    if (profile == "bwrap") {
-        const auto launcher = QStandardPaths::findExecutable(QStringLiteral("bwrap"));
-        if (launcher.isEmpty())
-            return false;
-        options.bubblewrap = nativePath(launcher);
-    } else if (!profile.isEmpty() && profile != "builtin") {
-        paperbox::log::write(paperbox::log::Level::Warning,
-                             "Mu::Plugin",
-                             "Unknown MUPDFNG_WORKER_SANDBOX value. Falling back to the built-in sandbox.");
-    }
     return m_client.startSession(std::move(options)).has_value();
 }
 

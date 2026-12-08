@@ -99,8 +99,8 @@ mupdfng-cli sandbox --json</code></pre>
   linux.seccomp: enforced required=1 version=
   linux.mdwe: enforced required=0 version=</code></pre>
       <p>On Linux, install Bubblewrap and start Okular or the CLI with
-        <code>MUPDFNG_WORKER_SANDBOX=bwrap</code> to use the Bubblewrap profile.
-        For example, run <code>MUPDFNG_WORKER_SANDBOX=bwrap mupdfng-cli sandbox</code>.
+        <code>PAPERBOX_SANDBOX=bwrap</code> to use the Bubblewrap profile.
+        For example, run <code>PAPERBOX_SANDBOX=bwrap mupdfng-cli sandbox</code>.
         Worker startup fails if <code>bwrap</code> is missing or cannot create its
         sandbox. An unset variable or any other value selects the default
         <code>paperbox.linux.v1</code> profile. The Landlock version and

@@ -57,9 +57,9 @@ private slots:
             arguments << "--json";
         auto environment = QProcessEnvironment::systemEnvironment();
         if (mode.isNull())
-            environment.remove(QStringLiteral("MUPDFNG_WORKER_SANDBOX"));
+            environment.remove(QStringLiteral("PAPERBOX_SANDBOX"));
         else
-            environment.insert(QStringLiteral("MUPDFNG_WORKER_SANDBOX"), mode);
+            environment.insert(QStringLiteral("PAPERBOX_SANDBOX"), mode);
         QProcess cli;
         cli.setProcessEnvironment(environment);
         cli.start(QStringLiteral(MUPDFNG_CLI_PATH), arguments);
@@ -114,7 +114,7 @@ private slots:
         QProcess cli;
         auto environment = QProcessEnvironment::systemEnvironment();
         environment.remove(QStringLiteral("PAPERBOX_WORKER"));
-        environment.remove(QStringLiteral("MUPDFNG_WORKER_SANDBOX"));
+        environment.remove(QStringLiteral("PAPERBOX_SANDBOX"));
         const QFileInfo worker(QStringLiteral(WORKER_BUILD_PATH));
         QCOMPARE(worker.fileName(), QStringLiteral("paperbox-worker"));
         environment.insert(QStringLiteral("PATH"),
@@ -165,7 +165,7 @@ private slots:
             launcher.close();
         }
         auto environment = QProcessEnvironment::systemEnvironment();
-        environment.insert(QStringLiteral("MUPDFNG_WORKER_SANDBOX"), QStringLiteral("bwrap"));
+        environment.insert(QStringLiteral("PAPERBOX_SANDBOX"), QStringLiteral("bwrap"));
         environment.insert(QStringLiteral("PATH"), path.path());
         QProcess cli;
         cli.setProcessEnvironment(environment);

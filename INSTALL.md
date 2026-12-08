@@ -132,7 +132,7 @@ Paperbox maintains the [native host and worker suites](thirdparty/paperbox/INSTA
 ### Optional Bubblewrap launcher (Linux)
 
 Linux builds use the built-in launcher by default. Install Bubblewrap and set
-`MUPDFNG_WORKER_SANDBOX=bwrap` in the environment that starts Okular or
+`PAPERBOX_SANDBOX=bwrap` in the environment that starts Okular or
 `mupdfng-cli` to launch workers through `bwrap` on `PATH`. An unset variable
 or any other value selects the built-in sandbox. Unrecognized nonempty values
 log a warning. The runtime setting replaces the former `ENABLE_WORKER_BWRAP`
