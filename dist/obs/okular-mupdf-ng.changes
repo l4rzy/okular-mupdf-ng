@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 04:07:45 UTC 2026 - l4rzy <me@23ro.org>
+
+- Update to version 0.6.8.
+- Update bundled Paperbox and improve sandbox status reporting.
+- Add ECDSA P-384 certificate signing and default new certificates to RSA 3072.
+- Refresh the application icon and documentation.
+
+-------------------------------------------------------------------
 Fri Dec  4 03:10:02 UTC 2026 - l4rzy <me@23ro.org>
 
 - Update to version 0.6.7.

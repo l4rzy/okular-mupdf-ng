@@ -4,7 +4,7 @@
 %global mupdf_version 1.28.7
 %global mupdf_sha256 4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea
 # Match the Paperbox submodule commit recorded by the release tag.
-%global paperbox_commit 9bcbd274babe5bc87edab583f9100566467ee8c0
+%global paperbox_commit cf3d41a667cccafb7c2dd442be03eca476d3bbc3
 %global _vpath_builddir build
 %global tessdata_dir %{_datadir}/tesseract/tessdata
 # Work around unresolved debug-info references when GCC LTO links libpaperbox.a.
@@ -13,7 +13,7 @@
 %bcond_without tests
 
 Name:           okular-mupdf-ng
-Version:        0.6.7
+Version:        0.6.8
 Release:        1%{?dist}
 Summary:        Secure and fast MuPDF-based backend for Okular
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND OFL-1.1 AND BSD-2-Clause
@@ -122,6 +122,12 @@ ctest --test-dir %{_vpath_builddir} --output-on-failure --parallel %{_smp_build_
 %{_datadir}/okular-mupdf-ng/Allura-Regular.ttf
 
 %changelog
+* Fri Dec 11 2026 l4rzy <me@23ro.org> - 0.6.8-1
+- Update to version 0.6.8.
+- Update bundled Paperbox and improve sandbox status reporting.
+- Add ECDSA P-384 certificate signing and default new certificates to RSA 3072.
+- Refresh the application icon and documentation.
+
 * Thu Dec 03 2026 l4rzy <me@23ro.org> - 0.6.7-1
 - Fetch the pinned Paperbox sources separately in Fedora COPR builds.
 - Disable LTO in Fedora COPR builds to avoid GCC linker errors.

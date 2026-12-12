@@ -1,3 +1,12 @@
+okular-mupdf-ng (0.6.8-1) unstable; urgency=medium
+
+  * Update to version 0.6.8.
+  * Update bundled Paperbox and improve sandbox status reporting.
+  * Add ECDSA P-384 certificate signing and default new certificates to RSA 3072.
+  * Refresh the application icon and documentation.
+
+ -- l4rzy <me@23ro.org>  Fri, 11 Dec 2026 23:07:45 -0500
+
 okular-mupdf-ng (0.6.7-1) unstable; urgency=medium
 
   * Fetch the pinned Paperbox sources separately in Fedora COPR builds.
