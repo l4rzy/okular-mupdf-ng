@@ -12,7 +12,7 @@
   <a href="https://github.com/l4rzy/okular-mupdf-ng/releases"><img src="https://img.shields.io/github/v/release/l4rzy/okular-mupdf-ng" alt="Github Release"></a>
   <br>
   <a href="https://copr.fedorainfracloud.org/coprs/l4rzy/okular-mupdf-ng/"> <img src="https://img.shields.io/badge/Fedora_COPR-okular--mupdf--ng-3c6eb4?logo=fedora&logoColor=white" alt="Fedora COPR - okular-mupdf-ng"/></a>
-  <a href="https://software.opensuse.org/download.html?project=home%3A23ro&package=okular-mupdf-ng"><img src="https://build.opensuse.org/projects/home:23ro/packages/okular-mupdf-ng/badge.svg" alt="OBS packages - okular-mupdf-ng"/></a>
+  <a href="https://build.opensuse.org/package/show/home:23ro/okular-mupdf-ng"><img src="https://build.opensuse.org/projects/home:23ro/packages/okular-mupdf-ng/badge.svg" alt="OBS packages - okular-mupdf-ng"/></a>
   <br>
   <a href="https://software.opensuse.org/download.html?project=home%3A23ro&package=okular-mupdf-ng"><img src="https://cdn.simpleicons.org/opensuse/73BA25" width="20" height="20" alt="openSUSE" title="openSUSE Tumbleweed and Slowroll"/></a>
   <a href="https://software.opensuse.org/download.html?project=home%3A23ro&package=okular-mupdf-ng"><img src="https://cdn.simpleicons.org/archlinux/1793D1" width="20" height="20" alt="Arch Linux" title="Arch Linux"/></a>
@@ -66,7 +66,7 @@ rendering buffers, sandboxing, caches, and the source-tree layout.
 | **Smart Document Theming** | Default, Twilight, Dusk, and Dark viewing themes for all supported formats | ✓ | ✗ (Accessibility color modes) |
 | **OCR for PDF** | Built-in Tesseract page OCR engine | ✓ | ✗ |
 | **ePUB/MOBI customisation** | Custom CSS, Page size, Font size, Font family | ✓ | ✗ (Font size only) |
-| **Certificate Manager** | NSS certificate manager; manage trust and generate RSA/ECDSA signing certificates (RSA 2048 and P-256 marked legacy) | ✓ | ✗ (Cert listing only) |
+| **Certificate Manager** | NSS certificate manager; manage trust and generate RSA/ECDSA signing certificates | ✓ | ✗ (Cert listing only) |
 | **Link Preview** | Preview internal link destinations on hover | ✓ | ✗ |
 | **XFDF annotations** | Import and export PDF annotations | ✓ | ✗ |
 | **Flattened PDF export** | Bake annotations and form fields into PDF page content | ✓ | ✗ |
