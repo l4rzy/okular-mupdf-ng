@@ -5,6 +5,7 @@
 #include "paperbox_model.hpp"
 #include "plugin/caching/cache_root.hpp"
 #include "support/genpdf.hpp"
+#include "support/kconfig_sync.hpp"
 #include "support/synopsis.hpp"
 #include "support/text_inspection.hpp"
 
@@ -247,7 +248,7 @@ private slots:
         // Keep asynchronous maintenance writes out of settings-change checks.
         KConfigGroup(config, QStringLiteral("Advanced"))
             .writeEntry("CacheLastVacuum", QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
-        config->sync();
+        syncConfig(*config);
     }
 
     void openAndRender_data()
@@ -761,11 +762,11 @@ private slots:
         KConfigGroup epub(config, QStringLiteral("EPUB"));
         epub.writeEntry("EpubFontSize", fontSize);
         epub.writeEntry("EpubPageSize", "Letter");
-        config->sync();
+        syncConfig(*config);
         auto restore = qScopeGuard([&] {
             epub.writeEntry("EpubFontSize", 11);
             epub.writeEntry("EpubPageSize", "A5");
-            config->sync();
+            syncConfig(*config);
             reloadPluginSettings();
         });
         reloadPluginSettings();

@@ -6,6 +6,7 @@
 #include "generator/conversion/xfdf.hpp"
 #include "plugin/xfdf/export.hpp"
 #include "plugin/xfdf/import.hpp"
+#include "support/kconfig_sync.hpp"
 
 #include <KActionCollection>
 #include <KConfigGroup>
@@ -152,7 +153,7 @@ private slots:
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
         KConfigGroup(config, QStringLiteral("OCR")).writeEntry("OcrTriggerMode", "Never");
-        config->sync();
+        syncConfig(*config);
     }
 
     void importsAnnotations_data()

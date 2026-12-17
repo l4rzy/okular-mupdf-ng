@@ -100,7 +100,11 @@ bool writeDocumentSettings(const QString& key, const DocumentSettings& settings)
         group.writeEntry("OcrMode", ocrTriggerModeFor(*settings.ocr));
         group.writeEntry("OcrNotify", settings.ocr->notify);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0) // KConfig::sync() deprecated in 6.33.
+    return config.syncNow();
+#else // KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
     return config.sync();
+#endif // KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
 }
 
 } // namespace Mu::Generator::Config

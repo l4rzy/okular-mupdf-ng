@@ -3,6 +3,7 @@
 
 #include "build_info.hpp"
 #include "generator/ui/layers_model.hpp"
+#include "support/kconfig_sync.hpp"
 #include "support/synopsis.hpp"
 
 #include <KConfigGroup>
@@ -68,7 +69,7 @@ private slots:
         general.writeEntry("SandboxEnforcement", "Relaxed");
         KConfigGroup ocr(config, QStringLiteral("OCR"));
         ocr.writeEntry("OcrTriggerMode", "Never");
-        config->sync();
+        syncConfig(*config);
         // Select this build's backend and resolve its worker through PATH,
         // including Release builds without an embedded build-tree worker path.
         QCoreApplication::setLibraryPaths({ QStringLiteral(TEST_PLUGIN_ROOT) });

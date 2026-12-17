@@ -1,8 +1,11 @@
 // SPDX-FileCopyrightText: 2026 l4rzy <me@23ro.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "support/kconfig_sync.hpp"
+
 #include <KActionCollection>
 #include <KConfigDialog>
+
 #include <KConfigGroup>
 #include <KConfigSkeleton>
 #include <KSharedConfig>
@@ -168,7 +171,7 @@ private slots:
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup advanced(config, QStringLiteral("Advanced"));
         advanced.writeEntry("CacheLastVacuum", QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
-        config->sync();
+        syncConfig(*config);
     }
 
     void cleanup()
@@ -192,7 +195,7 @@ private slots:
         const auto settings = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup general(settings, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
-        settings->sync();
+        syncConfig(*settings);
         const QString root = QString::fromStdString(Mu::Plugin::Caching::cacheRoot().string());
         const QString directory = root + QStringLiteral("/ocr/cache-size-test");
         QVERIFY(QDir().mkpath(directory));
@@ -241,7 +244,7 @@ private slots:
         QFETCH(bool, enabled);
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         // Reopen a PDF after each format to check that the cached generator resets the menu state.
         for (const auto& currentPath : { path, QStringLiteral(TEST_PDF_PATH) }) {
@@ -313,11 +316,11 @@ private slots:
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("ReadingTheme", themed ? "Dark" : "Default");
         general.writeEntry("CancelObsoleteRenders", cancelObsolete);
-        config->sync();
+        syncConfig(*config);
         const auto restore = qScopeGuard([&] {
             general.writeEntry("ReadingTheme", "Default");
             general.writeEntry("CancelObsoleteRenders", false);
-            config->sync();
+            syncConfig(*config);
         });
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_PDF_PATH);
@@ -411,7 +414,7 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("ReadingTheme", "Default");
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_PDF_PATH);
         QCOMPARE(document.openDocument(path, QUrl::fromLocalFile(path), QMimeDatabase().mimeTypeForFile(path)),
@@ -481,10 +484,10 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("ReadingTheme", "Dark");
-        config->sync();
+        syncConfig(*config);
         const auto restore = qScopeGuard([&] {
             general.writeEntry("ReadingTheme", "Default");
-            config->sync();
+            syncConfig(*config);
         });
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_PDF_PATH);
@@ -543,10 +546,10 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("LinkPreviewMode", initial);
-        config->sync();
+        syncConfig(*config);
         const auto restore = qScopeGuard([&] {
             general.writeEntry("LinkPreviewMode", "Off");
-            config->sync();
+            syncConfig(*config);
         });
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_PDF_PATH);
@@ -588,7 +591,7 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("LinkPreviewMode", "Off");
-        config->sync();
+        syncConfig(*config);
 
         QWidget host;
 
@@ -667,10 +670,10 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("LinkPreviewMode", "Off");
-        config->sync();
+        syncConfig(*config);
         const auto restore = qScopeGuard([&] {
             general.writeEntry("LinkPreviewMode", "Off");
-            config->sync();
+            syncConfig(*config);
         });
 
         struct View final : QWidget, Okular::DocumentObserver {
@@ -717,7 +720,7 @@ private slots:
         }
         // Enabling previews must retain scales from pages rendered while Off.
         general.writeEntry("LinkPreviewMode", "AutoSize");
-        config->sync();
+        syncConfig(*config);
         document.reparseConfig();
         QTest::mouseMove(&host, QPoint(40, 40));
         QTRY_COMPARE(QApplication::widgetAt(QCursor::pos()), &host);
@@ -755,10 +758,10 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("LinkPreviewMode", "AutoSize");
-        config->sync();
+        syncConfig(*config);
         const auto restore = qScopeGuard([&] {
             general.writeEntry("LinkPreviewMode", "Off");
-            config->sync();
+            syncConfig(*config);
         });
 
         struct View final : QWidget, Okular::DocumentObserver {
@@ -823,7 +826,7 @@ private slots:
         const auto cleanup = qScopeGuard([&] { Config::writeDocumentSettings(key, { }); });
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         QCOMPARE(document.openDocument(path, QUrl::fromLocalFile(path), QMimeDatabase().mimeTypeForFile(path)),
                  Okular::Document::OpenSuccess);
@@ -849,7 +852,7 @@ private slots:
         const auto cleanup = qScopeGuard([&] { Config::writeDocumentSettings(key, { }); });
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         const auto open = [&] {
             return document.openDocument(path, QUrl::fromLocalFile(path), QMimeDatabase().mimeTypeForFile(path));
@@ -998,12 +1001,12 @@ private slots:
         KConfigGroup epub(config, QStringLiteral("EPUB"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         const int previousSize = epub.readEntry("EpubFontSize", 11);
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         const auto cleanup = qScopeGuard([&] {
             Config::writeDocumentSettings(key, { });
             epub.writeEntry("EpubFontSize", previousSize);
-            config->sync();
+            syncConfig(*config);
             document.reparseConfig();
             Config::reloadSettings();
         });
@@ -1012,7 +1015,7 @@ private slots:
         QSignalSpy closed(&document, &Okular::Document::aboutToClose);
         const auto* firstPage = document.page(0);
         epub.writeEntry("EpubFontSize", previousSize == 18 ? 12 : 18);
-        config->sync();
+        syncConfig(*config);
         document.reparseConfig();
         auto* actions = document.guiClient()->actionCollection();
         actions->action(QStringLiteral("mupdf_theme_dark"))->trigger();
@@ -1021,11 +1024,11 @@ private slots:
         QVERIFY(actions->action(QStringLiteral("mupdf_theme_dark"))->isChecked());
         // A later global theme change must not replace the explicit override.
         general.writeEntry("ReadingTheme", "Twilight");
-        config->sync();
+        syncConfig(*config);
         document.reparseConfig();
         QVERIFY(actions->action(QStringLiteral("mupdf_theme_dark"))->isChecked());
         general.writeEntry("ReadingTheme", "Default");
-        config->sync();
+        syncConfig(*config);
     }
 
     void documentThemeMenu_data()
@@ -1050,7 +1053,7 @@ private slots:
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Relaxed");
         general.writeEntry("ReadingTheme", "Default");
-        config->sync();
+        syncConfig(*config);
         if (local) {
             Mu::Generator::Config::DocumentSettings settings;
             settings.theme = Mu::Model::DocumentTheme::Default;
@@ -1235,10 +1238,10 @@ private slots:
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
         KConfigGroup advanced(config, QStringLiteral("Advanced"));
         advanced.writeEntry("TessDataDirectories", QStringList { models.path() });
-        config->sync();
+        syncConfig(*config);
         auto restore = qScopeGuard([&] {
             advanced.deleteEntry("TessDataDirectories");
-            config->sync();
+            syncConfig(*config);
         });
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_PDF_PATH);
@@ -1351,7 +1354,7 @@ private slots:
         QFETCH(int, teardown);
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
-        config->sync();
+        syncConfig(*config);
         QMainWindow window;
         KXMLGUIBuilder builder(&window);
         auto factory = std::make_unique<KXMLGUIFactory>(&builder);
@@ -1458,7 +1461,7 @@ private slots:
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
         KConfigGroup ocr(config, QStringLiteral("OCR"));
         ocr.writeEntry("OcrTriggerMode", initialMode);
-        config->sync();
+        syncConfig(*config);
         QMainWindow window, otherWindow;
         KXMLGUIBuilder builder(&window), otherBuilder(&otherWindow);
         KXMLGUIFactory factory(&builder), otherFactory(&otherBuilder);
@@ -1589,7 +1592,7 @@ private slots:
         QFETCH(bool, keepOtherDocument);
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
-        config->sync();
+        syncConfig(*config);
         Okular::Document first(nullptr), second(nullptr);
         QMainWindow window;
         KXMLGUIBuilder builder(&window);
@@ -1651,7 +1654,7 @@ private slots:
         KConfigGroup(config, QStringLiteral("General")).writeEntry("SandboxEnforcement", "Relaxed");
         KConfigGroup ocr(config, QStringLiteral("OCR"));
         ocr.writeEntry("OcrTriggerMode", initialMode);
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_PDF_PATH);
         if (local) {
@@ -1782,7 +1785,7 @@ private slots:
         // Global changes leave the local mode alone until inheritance is restored.
         const auto localMode = activeMode();
         ocr.writeEntry("OcrTriggerMode", "Twenty");
-        config->sync();
+        syncConfig(*config);
         document.reparseConfig();
         QCOMPARE(activeMode(), local ? localMode : QStringLiteral("Twenty"));
         QCOMPARE(inherit->isVisible(), local);
@@ -1845,7 +1848,7 @@ private slots:
         ocr.writeEntry("OcrQuality", "Speed");
         ocr.writeEntry("OcrDebounceMs", 1000);
         ocr.writeEntry("OcrNotify", true);
-        config->sync();
+        syncConfig(*config);
         const QString path = m_root.filePath(QString::fromLatin1(QTest::currentDataTag()) + ".pdf");
         {
             QPdfWriter pdf(path);
@@ -1938,7 +1941,7 @@ private slots:
         if (!missingModel) {
             // Race cached OCR delivery against Okular's threaded text extraction.
             ocr.writeEntry("OcrDebounceMs", 0);
-            config->sync();
+            syncConfig(*config);
             notices.clear();
             QCOMPARE(document.openDocument(path, QUrl::fromLocalFile(path), QMimeDatabase().mimeTypeForFile(path)),
                      Okular::Document::OpenSuccess);
@@ -1985,7 +1988,7 @@ private slots:
         ocr.writeEntry("OcrTriggerMode", "Never");
         ocr.writeEntry("OcrQuality", "Speed");
         ocr.writeEntry("OcrDebounceMs", 100);
-        config->sync();
+        syncConfig(*config);
 
         // Rasterize the words so the PDF has no native text to select.
         QImage scan(1000, 400, QImage::Format_RGB32);

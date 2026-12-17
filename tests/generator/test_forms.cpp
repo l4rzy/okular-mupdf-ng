@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 l4rzy <me@23ro.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "support/kconfig_sync.hpp"
+
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <QDir>
@@ -92,7 +94,7 @@ private slots:
         general.writeEntry("PdfFormJavaScriptEnabled", false);
         KConfigGroup ocr(config, QStringLiteral("OCR"));
         ocr.writeEntry("OcrTriggerMode", "Never");
-        config->sync();
+        syncConfig(*config);
     }
 
     void requestsDocumentMetadata_data()
@@ -204,10 +206,10 @@ private slots:
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup general(config, QStringLiteral("General"));
         general.writeEntry("SandboxEnforcement", "Strict");
-        config->sync();
+        syncConfig(*config);
         const auto restore = qScopeGuard([&] {
             general.writeEntry("SandboxEnforcement", "Relaxed");
-            config->sync();
+            syncConfig(*config);
         });
 
         Okular::Document document(nullptr);
@@ -217,7 +219,7 @@ private slots:
             QSKIP("Worker is fully hardened; Strict enforcement does not withhold the document");
 
         general.writeEntry("SandboxEnforcement", "Relaxed");
-        config->sync();
+        syncConfig(*config);
         document.reparseConfig();
         QTRY_VERIFY(findField<Okular::FormFieldText>(document, 0, "Name"));
     }
@@ -505,12 +507,12 @@ private slots:
 #endif // !TEST_FORM_JAVASCRIPT
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("PdfFormJavaScriptEnabled", javascript);
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         const auto restoreJavaScript = qScopeGuard([&] {
             document.closeDocument();
             KConfigGroup(config, QStringLiteral("General")).writeEntry("PdfFormJavaScriptEnabled", false);
-            config->sync();
+            syncConfig(*config);
             document.reparseConfig();
         });
         const QString originalSource = QStringLiteral(TEST_FORM_DIR "/") + file;
@@ -696,11 +698,11 @@ private slots:
         QFETCH(bool, accepted);
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
         KConfigGroup(config, QStringLiteral("General")).writeEntry("PdfFormJavaScriptEnabled", true);
-        config->sync();
+        syncConfig(*config);
         Okular::Document document(nullptr);
         const auto restoreJavaScript = qScopeGuard([&] {
             KConfigGroup(config, QStringLiteral("General")).writeEntry("PdfFormJavaScriptEnabled", false);
-            config->sync();
+            syncConfig(*config);
             document.reparseConfig();
         });
         const QString source = QStringLiteral(TEST_FORM_DIR "/javascript.pdf");
