@@ -4,7 +4,7 @@
 %global mupdf_version 1.28.7
 %global mupdf_sha256 4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea
 # Match the Paperbox submodule commit recorded by the release tag.
-%global paperbox_commit cf3d41a667cccafb7c2dd442be03eca476d3bbc3
+%global paperbox_commit 5f893a8999f7904e3d53c35045cfcc5c54db1fdd
 %global _vpath_builddir build
 %global tessdata_dir %{_datadir}/tesseract/tessdata
 # Work around unresolved debug-info references when GCC LTO links libpaperbox.a.
@@ -13,7 +13,7 @@
 %bcond_without tests
 
 Name:           okular-mupdf-ng
-Version:        0.6.8
+Version:        0.6.9
 Release:        1%{?dist}
 Summary:        Secure and fast MuPDF-based backend for Okular
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND OFL-1.1 AND BSD-2-Clause
@@ -122,6 +122,11 @@ ctest --test-dir %{_vpath_builddir} --output-on-failure --parallel %{_smp_build_
 %{_datadir}/okular-mupdf-ng/Allura-Regular.ttf
 
 %changelog
+* Thu Dec 17 2026 l4rzy <me@23ro.org> - 0.6.9-1
+- Update to version 0.6.9.
+- Update bundled Paperbox with reduced empty-link sweeps and scoped worker budgets.
+- Replace deprecated KConfig sync calls with syncNow on KF6 6.33+.
+
 * Fri Dec 11 2026 l4rzy <me@23ro.org> - 0.6.8-1
 - Update to version 0.6.8.
 - Update bundled Paperbox and improve sandbox status reporting.

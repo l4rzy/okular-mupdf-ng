@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 04:53:42 UTC 2026 - l4rzy <me@23ro.org>
+
+- Update to version 0.6.9.
+- Update bundled Paperbox with reduced empty-link sweeps and scoped worker budgets.
+- Replace deprecated KConfig sync calls with syncNow on KF6 6.33+.
+
+-------------------------------------------------------------------
 Sat Dec 12 04:07:45 UTC 2026 - l4rzy <me@23ro.org>
 
 - Update to version 0.6.8.
