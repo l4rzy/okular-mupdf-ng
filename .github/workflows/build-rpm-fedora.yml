@@ -123,7 +123,6 @@ jobs:
             -DUSE_SYSTEM_MUPDF=OFF \
             -DBUILD_TESTING=ON \
             -DENABLE_MU_DEBUG=ON \
-            -DENABLE_WORKER_BWRAP="$WORKER_BWRAP" \
             -DTESSDATA_DIR=/usr/share/tesseract/tessdata \
             -DCPACK_RPM_PACKAGE_RELEASE_DIST=ON \
             "-DCPACK_RPM_PACKAGE_REQUIRES=$rpm_requires"
