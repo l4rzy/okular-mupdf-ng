@@ -62,18 +62,18 @@ rendering buffers, sandboxing, caches, and the source-tree layout.
 
 | Feature Category | Capabilities | okular-mupdf-ng | Okular official backends |
 |---|---|:---:|:---:|
-| **Safety & Isolation** | Sandboxed out-of-process worker (Landlock, Seccomp, namespaces, resource limits) | ✓ | ✗ (in-process execution) |
+| **Safety & Isolation** | Sandboxed out-of-process worker (Landlock, Seccomp, namespaces, resource limits; optional Bubblewrap launcher) | ✓ | ✗ (in-process execution) |
 | **Smart Document Theming** | Default, Twilight, Dusk, and Dark viewing themes for all supported formats | ✓ | ✗ (Accessibility color modes) |
 | **OCR for PDF** | Built-in Tesseract page OCR engine | ✓ | ✗ |
-| **ePUB/MOBI customisation** | Custom CSS, Page size, Font size, Font family | ✓ | ✗ (Font size only) |
+| **ePUB/MOBI customisation** | Custom CSS, Page size, Font size, Font family, Line spacing, Ignore built-in CSS | ✓ | ✗ (Font size only) |
 | **Certificate Manager** | NSS certificate manager; manage trust and generate RSA/ECDSA signing certificates | ✓ | ✗ (Cert listing only) |
 | **Link Preview** | Preview internal link destinations on hover | ✓ | ✗ |
 | **XFDF annotations** | Import and export PDF annotations | ✓ | ✗ |
 | **Flattened PDF export** | Bake annotations and form fields into PDF page content | ✓ | ✗ |
 | **PDF Heuristic Outline** | Outline generation for PDFs that don't have embedded outline | ✓ | ✗ |
-| **ePUB/MOBI export** | Export ePUB/MOBI to PDF, preserving links and TOC | ✓ (via MuPDF rendering) | ✗ (document print) |
+| **File conversion** | Export ebooks to PDF, preserving links and TOC; convert ePUB to AZW3, Kindle books to ePUB, and ePUB/Kindle books to HTML or Markdown | ✓ (via MuPDF rendering and Boko) | ✗ (document print) |
 | **Signature Profiles** | PDF Signature profiles and customisations | ✓ | ✗ |
-| **Formats** | PDF, ePUB, MOBI, AZW3, KFX, XPS | ✓ | ✗ (PDF and basic ePUB/MOBI/XPS support)  |
+| **Formats** | PDF, ePUB, MOBI, AZW3, KFX, XPS/OpenXPS | ✓ | ✗ (PDF and basic ePUB/MOBI/XPS support)  |
 | **PDF Forms** | AcroForm text inputs, checkboxes, radio buttons, choices, and push buttons | ✓ (AcroForm; XFA detected only) | ✓ (AcroForm; XFA detected only) |
 | **PDF form JavaScript** | Calculations and button/field-event actions | ✓ (MuPDF/MuJS executes in the sandboxed worker; experimental, opt-in) | ✓ (Poppler passes scripts to Okular, which executes them in QJSEngine) |
 | **Annotations** | Text, highlight, line, shape, ink, stamp, caret | ✓ | ✓ (plus sound, movie & file-attachment annotations) |

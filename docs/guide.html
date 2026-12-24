@@ -44,7 +44,7 @@
           <li><a href="#pdf-heuristic-outline">PDF Heuristic Outline</a></li>
           <li><a href="#annotations-forms">Annotations &amp; Forms</a></li>
           <li><a href="#pdf-export">PDF Export</a></li>
-          <li><a href="#epub-mobi-export">Ebook export</a></li>
+          <li><a href="#epub-mobi-export">File conversion</a></li>
           <li><a href="#signatures">Signatures</a></li>
           <li><a href="#certificate-manager">Cert Manager</a></li>
           <li><a href="#pdf-javascript">PDF JavaScript</a></li>
@@ -190,14 +190,14 @@ sudo apt install tesseract-ocr-eng</code></pre>
         so the <a href="#epub-customisation">ePUB layout settings</a> also apply to them.</p>
       <p>Encrypted books and KFX books split across multiple files are not supported.
         Legacy MOBI is handled separately; it supports uncompressed and PalmDOC-compressed books.</p>
-      <p>Kindle books can <a href="#epub-mobi-export">export to ePUB, PDF, Markdown, or plain text</a>.
+      <p>Kindle books can <a href="#epub-mobi-export">export to ePUB, PDF, HTML, Markdown, or plain text</a>.
         Conversion may change book-specific formatting.</p>
     </section>
 
     <section id="epub-customisation">
       <h2>Ebook customisation</h2>
       <p>ePUB, legacy MOBI, AZW3, and KFX use the same rendering and layout engine.
-        The font, page size, and custom CSS settings below apply to all four formats.</p>
+        The ebook layout settings below apply to all four formats.</p>
       <ol>
         <li>Open <strong>Tools → Document Settings</strong> for a local book and
           uncheck <strong>Use Global</strong> under <strong>Ebook layout</strong>.</li>
@@ -408,7 +408,7 @@ sudo apt install tesseract-ocr-eng</code></pre>
     </section>
 
     <section id="epub-mobi-export">
-      <h2>Ebook export</h2>
+      <h2>File conversion</h2>
       <h3>PDF</h3>
       <ol>
         <li>Open the ePUB, MOBI, AZW3, or KFX document and configure its
@@ -435,6 +435,13 @@ sudo apt install tesseract-ocr-eng</code></pre>
         <strong>File → Export As → Markdown</strong>. This converts the book&rsquo;s
         source content; the current page layout and document theme are not baked
         into the output. Legacy MOBI does not support Markdown export.</p>
+      <h3>HTML</h3>
+      <p>For an ePUB, AZW3, or KFX book, choose
+        <strong>File → Export As → HTML</strong>. This writes one self-contained
+        HTML5 document with inline styles, a table of contents, rewritten internal
+        links, and embedded local images. The current page layout and document
+        theme are not baked into the output. Legacy MOBI does not support HTML
+        export.</p>
     </section>
 
     <section id="signatures">

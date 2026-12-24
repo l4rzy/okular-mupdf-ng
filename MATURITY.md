@@ -27,7 +27,7 @@ promise that every input or workflow has been tested.
 | Flattened PDF export | 🟢 Stable | Annotation and form appearance after reopening, source isolation, atomic IPC output, and CLI export tests |
 | Optional Bubblewrap launcher on Linux | 🟡 Partial | Filesystem and network isolation, worker IPC, sandbox reporting, and startup failure tests |
 | Render ePUB pages | 🟡 Partial | Worker and IPC integration; loaded-generator mixed-layout fixtures, cold/cached rendering and text geometry |
-| ePUB custom CSS and page sizes | 🟡 Partial | Worker tests; settings tests |
+| ePUB layout customisation (CSS, page sizes, fonts, line spacing) | 🟡 Partial | Worker tests; settings tests |
 | Export ePUB to PDF | 🟡 Partial | Worker and IPC integration; loaded-generator cold/cached export and PDF reopen, images, embedded font, captions, tables, and chapter navigation |
 | Unencrypted legacy MOBI support | 🟡 Partial | Synthetic corpus; detection, header rejection, descriptor cleanup, file/memory IPC, reopen, TOC, and PDF export tests; generator open/search tests |
 | XPS/OpenXPS viewing | 🟡 Partial | Synthetic fixtures for rendering, searchable text, links, outlines, fonts, and mixed page sizes, plus worker IPC coverage |
@@ -37,8 +37,8 @@ promise that every input or workflow has been tested.
 | PDF annotations | 🟡 Partial | Generator proxy and worker tests |
 | Printing and document export | 🟡 Partial | Export integration; print-output appearance, visibility, geometry and source-isolation tests; printer submission untested |
 | Basic PDF AcroForm filling | 🟡 Partial | Worker and proxy tests; loaded-generator edit, undo/redo, save/reopen, reset, print-to-PDF, and repeated worker recovery (unsaved edit loss, history clearing, proxy reuse, and post-recovery save/reopen) tests with synthetic and LibreOffice fixtures |
-| Document themes (PDF, ePUB, MOBI) | 🟡 Partial | Worker palette, image dimming/alpha/mask, dark-page/image detection, blend-mode fallback, tile/stride, print isolation, and theme-switching tests; generator menu/settings/shortcuts and native/legacy placeholder tests |
-| Command-line utility (mupdfng-cli) | 🟡 Partial | Argument parsing and end-to-end tests for OCR, PDF flattening, XFDF, ebook conversion, Markdown export, and sandbox reporting |
+| Document themes (all supported formats) | 🟡 Partial | Worker palette, image dimming/alpha/mask, dark-page/image detection, blend-mode fallback, tile/stride, print isolation, and theme-switching tests; generator menu/settings/shortcuts and native/legacy placeholder tests |
+| Command-line utility (mupdfng-cli) | 🟡 Partial | Argument parsing and end-to-end tests for OCR, PDF flattening, XFDF, ebook conversion, HTML and Markdown export, and sandbox reporting |
 | XFDF annotation import and export (PDFs without rotated pages) | 🟡 Partial | Parser tests, Edit-menu import, undo/redo, save/reopen, view rotation, annotation geometry, and CLI round trips |
 | DRM-free AZW3 and single-container KFX support | 🟣 Experimental | Worker and IPC integration; format detection, invalid input, rendering, text extraction, PDF export, and AZW3 styling/navigation fixtures |
 | NSS certificate manager | 🟣 Experimental | NSS runtime, RSA/ECDSA certificate creation, PKCS#12 round trips, and rollback on failed imports |

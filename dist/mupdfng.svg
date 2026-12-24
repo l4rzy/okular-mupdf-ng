@@ -38,10 +38,6 @@
       <stop offset=".45" stop-color="#B97749"/>
       <stop offset="1" stop-color="#8D5335"/>
     </linearGradient>
-    <radialGradient id="ground">
-      <stop stop-color="#15262C" stop-opacity=".3"/>
-      <stop offset="1" stop-color="#15262C" stop-opacity="0"/>
-    </radialGradient>
     <path id="front-sheet" d="M140 66H324L410 152V436Q410 442 404 442H140Q134 442 134 436V72Q134 66 140 66Z"/>
     <!-- Concentric arcs keep each letter's stroke even through its bends. -->
     <path id="n-shape" d="M166 295V213H224A38 38 0 0 1 262 251V295H234V251A10 10 0 0 0 224 241H204A10 10 0 0 0 194 251V295H166Z"/>
@@ -50,8 +46,6 @@
       <path d="M173 305L192 267H350L371 305Z"/>
     </clipPath>
   </defs>
-
-  <ellipse cx="256" cy="476" rx="191" ry="26" fill="url(#ground)"/>
 
   <g transform="translate(-16 0)">
     <use xlink:href="#front-sheet" fill="url(#paper)" stroke="#7D8B8E" stroke-width="3" stroke-linejoin="round"/>
