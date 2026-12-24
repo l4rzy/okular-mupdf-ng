@@ -302,6 +302,9 @@ int runExportDocument(Mu::Plugin::WorkerClient& client, const ExportOptions& opt
     case ExportFormat::Markdown:
         exportOptions = { "md", ::Mu::Model::ExportProfileId::Converted, { } };
         break;
+    case ExportFormat::Html:
+        exportOptions = { "html", ::Mu::Model::ExportProfileId::Converted, { } };
+        break;
     default:
         return ExitJobFailed;
     }

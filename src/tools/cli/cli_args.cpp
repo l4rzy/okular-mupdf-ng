@@ -32,6 +32,22 @@ bool parseInt(const std::string& text, int& value)
     return done == text.size();
 }
 
+bool isBookConversionFormat(ExportFormat format) noexcept
+{
+    switch (format) {
+    case ExportFormat::Epub:
+    case ExportFormat::Azw3:
+    case ExportFormat::Markdown:
+    case ExportFormat::Html:
+        return true;
+    case ExportFormat::Pdf:
+    case ExportFormat::Xfdf:
+    case ExportFormat::Unknown:
+        return false;
+    }
+    return false;
+}
+
 void addSharedOptions(QCommandLineParser& parser)
 {
     parser.addOption({ "worker", "Path to the paperbox-worker binary (auto-detected otherwise).", "path" });
@@ -101,18 +117,18 @@ QCommandLineParser& setupExportParser(QCommandLineParser& parser)
 {
     parser.setApplicationDescription(
         "Export a document through the MuPDF worker.\n"
-        "The format is inferred from the output suffix: .pdf exports an ePUB or legacy MOBI document "
+        "The format is inferred from the output suffix: .pdf exports an ePUB, legacy MOBI, or Kindle document "
         "to PDF (or flattens a PDF with --flatten), .epub converts Kindle to ePUB, .azw3 converts ePUB to Kindle, "
-        ".md/.markdown converts ePUB or Kindle to Markdown, and .xfdf/.xml exports a PDF document's annotations as "
-        "XFDF.\n"
+        ".md/.markdown converts ePUB or Kindle to Markdown, .html/.htm converts ePUB or Kindle to HTML, and "
+        ".xfdf/.xml exports a PDF document's annotations as XFDF.\n"
         "XFDF export does not support PDF documents containing rotated pages.");
     parser.addHelpOption();
     parser.addOption({ { "o", "output" }, "Output file; alternative to the OUTPUT positional.", "file" });
     parser.addOption({ "pages", "Zero-based pages to export, e.g. 0,2,5 or 1-3. Default: all pages.", "list" });
     parser.addOption({ "flatten", "Bake PDF annotations and form fields into static page content." });
     parser.addOption({ "use-layout",
-                       "Apply the configured ePUB layout settings (font size, page size, font family, custom CSS) "
-                       "before exporting." });
+                       "Apply the configured ePUB layout settings (font size, page size, font family, line spacing, "
+                       "custom CSS, and ignoring built-in CSS) before exporting." });
     addSharedOptions(parser);
     parser.addPositionalArgument("file", "Input document.", "<file>");
     parser.addPositionalArgument("output", "Output file; alternative to -o.", "[output]");
@@ -230,10 +246,8 @@ Command parseExport(const QStringList& args)
         return command;
     options.useLayout = parser.isSet("use-layout");
     options.flatten = parser.isSet("flatten");
-    if ((options.format == ExportFormat::Epub || options.format == ExportFormat::Azw3
-         || options.format == ExportFormat::Markdown)
-        && (parser.isSet("pages") || options.useLayout || options.flatten)) {
-        command.error = "ePUB, AZW3, and Markdown export do not support --pages, --use-layout, or --flatten";
+    if (isBookConversionFormat(options.format) && (parser.isSet("pages") || options.useLayout || options.flatten)) {
+        command.error = "ePUB, AZW3, Markdown, and HTML export do not support --pages, --use-layout, or --flatten";
         return command;
     }
     if (options.flatten && (options.format != ExportFormat::Pdf || options.useLayout)) {
@@ -333,6 +347,8 @@ ExportFormat exportFormatForSuffix(const std::string& path)
         return ExportFormat::Azw3;
     if (suffix == "md" || suffix == "markdown")
         return ExportFormat::Markdown;
+    if (suffix == "html" || suffix == "htm")
+        return ExportFormat::Html;
     if (suffix == "xfdf" || suffix == "xml")
         return ExportFormat::Xfdf;
     return ExportFormat::Unknown;

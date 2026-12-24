@@ -120,21 +120,26 @@ private slots:
         QCOMPARE(command.exportOptions.pages, std::vector<int>({ 0, 2, 5 }));
     }
 
-    void markdownExportOptions_data()
+    void conversionExportOptions_data()
     {
         QTest::addColumn<QString>("suffix");
-        QTest::newRow("short") << QStringLiteral("md");
-        QTest::newRow("long") << QStringLiteral("markdown");
-        QTest::newRow("upper-case") << QStringLiteral("MD");
+        QTest::addColumn<int>("format");
+        QTest::newRow("md") << QStringLiteral("md") << static_cast<int>(Cli::ExportFormat::Markdown);
+        QTest::newRow("markdown") << QStringLiteral("markdown") << static_cast<int>(Cli::ExportFormat::Markdown);
+        QTest::newRow("md-upper-case") << QStringLiteral("MD") << static_cast<int>(Cli::ExportFormat::Markdown);
+        QTest::newRow("html") << QStringLiteral("html") << static_cast<int>(Cli::ExportFormat::Html);
+        QTest::newRow("htm") << QStringLiteral("htm") << static_cast<int>(Cli::ExportFormat::Html);
+        QTest::newRow("html-upper-case") << QStringLiteral("HTML") << static_cast<int>(Cli::ExportFormat::Html);
     }
 
-    void markdownExportOptions()
+    void conversionExportOptions()
     {
         QFETCH(QString, suffix);
+        QFETCH(int, format);
         const QString output = QStringLiteral("out.") + suffix;
         const auto command = Cli::parseArgs({ "mupdfng-cli", "export", "book.epub", output });
         QVERIFY(command.error.empty());
-        QCOMPARE(command.exportOptions.format, Cli::ExportFormat::Markdown);
+        QCOMPARE(static_cast<int>(command.exportOptions.format), format);
         for (const auto* option : { "--use-layout", "--flatten" }) {
             QVERIFY(!Cli::parseArgs({ "mupdfng-cli", "export", "book.epub", output, option }).error.empty());
         }
@@ -285,6 +290,7 @@ private slots:
         QVERIFY(!Cli::helpTextFor(Cli::Command::Kind::Ocr).isEmpty());
         QVERIFY(!Cli::helpTextFor(Cli::Command::Kind::Export).isEmpty());
         QVERIFY(Cli::helpTextFor(Cli::Command::Kind::Export).contains(QStringLiteral("--use-layout")));
+        QVERIFY(Cli::helpTextFor(Cli::Command::Kind::Export).contains(QStringLiteral(".html")));
         QVERIFY(Cli::helpTextFor(Cli::Command::Kind::Help).contains(QStringLiteral("export FILE")));
         QVERIFY(Cli::helpTextFor(Cli::Command::Kind::Help).contains(QStringLiteral("import FILE")));
         QVERIFY(Cli::helpTextFor(Cli::Command::Kind::Import).contains(QStringLiteral("xfdf")));

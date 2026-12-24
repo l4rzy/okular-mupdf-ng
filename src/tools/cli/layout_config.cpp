@@ -106,6 +106,12 @@ Model::DocumentSettings settingsFor(const Config& config)
                                                              0),
                                                0,
                                                3));
+    settings.epub.lineSpacing = static_cast<EpubLineSpacing>(
+        std::clamp(config.choice(QStringLiteral("EPUB/EpubLineSpacing"),
+                                 { QStringLiteral("Dense"), QStringLiteral("Normal"), QStringLiteral("Sparse") },
+                                 static_cast<int>(EpubLineSpacing::Normal)),
+                   0,
+                   static_cast<int>(EpubLineSpacing::Sparse)));
     constexpr EpubPageSize pageSizes[] {
         EpubPageSize::A5, EpubPageSize::SixByNine, EpubPageSize::B5, EpubPageSize::Letter
     };
@@ -114,6 +120,7 @@ Model::DocumentSettings settingsFor(const Config& config)
         { QStringLiteral("A5"), QStringLiteral("SixByNine"), QStringLiteral("B5"), QStringLiteral("Letter") },
         0);
     settings.epub.pageSize = pageSizes[pageSize >= 0 && pageSize < 4 ? pageSize : 0];
+    settings.epub.ignoreBuiltinCss = config.boolean(QStringLiteral("EPUB/EpubIgnoreBuiltinCss"), false);
     const auto css = config.values.value(QStringLiteral("EPUB/EpubCustomCss")).toStdString();
     if (isValidEpubCustomCssBase64(css))
         settings.epub.customCssBase64 = css;

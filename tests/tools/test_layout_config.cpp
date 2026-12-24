@@ -32,8 +32,10 @@ class TestLayoutConfig : public QObject {
         QCOMPARE(actual.idleTrimAggressiveness, expected.idleTrimAggressiveness);
         QCOMPARE(actual.paperColorRgb, expected.paperColorRgb);
         QCOMPARE(actual.epub.fontSize, expected.epub.fontSize);
+        QCOMPARE(actual.epub.lineSpacing, expected.epub.lineSpacing);
         QCOMPARE(actual.epub.fontFamily, expected.epub.fontFamily);
         QCOMPARE(actual.epub.pageSize, expected.epub.pageSize);
+        QCOMPARE(actual.epub.ignoreBuiltinCss, expected.epub.ignoreBuiltinCss);
         QCOMPARE(actual.epub.customCssBase64, expected.epub.customCssBase64);
         QCOMPARE(actual.formJavaScriptEnabled, expected.formJavaScriptEnabled);
         QCOMPARE(actual.overprintSimulation, expected.overprintSimulation);
@@ -135,6 +137,43 @@ private slots:
         QFile file(path);
         QVERIFY(file.open(QIODevice::ReadOnly));
         QCOMPARE(file.readAll(), contents);
+    }
+
+    void readsEbookLayoutOptions_data()
+    {
+        QTest::addColumn<QByteArray>("contents");
+        QTest::addColumn<int>("lineSpacing");
+        QTest::addColumn<bool>("ignoreBuiltinCss");
+        const int normal = static_cast<int>(Model::EpubLineSpacing::Normal);
+        QTest::newRow("defaults") << QByteArray() << normal << false;
+        QTest::newRow("sparse") << QByteArray("[EPUB]\nEpubLineSpacing=Sparse\nEpubIgnoreBuiltinCss=true\n")
+                                << static_cast<int>(Model::EpubLineSpacing::Sparse) << true;
+        QTest::newRow("dense-numeric") << QByteArray("[EPUB]\nEpubLineSpacing=0\nEpubIgnoreBuiltinCss=off\n") << 0
+                                       << false;
+        QTest::newRow("invalid") << QByteArray("[EPUB]\nEpubLineSpacing=bad\nEpubIgnoreBuiltinCss=anything\n") << normal
+                                 << true;
+        QTest::newRow("clamp-high") << QByteArray("[EPUB]\nEpubLineSpacing=9\n")
+                                    << static_cast<int>(Model::EpubLineSpacing::Sparse) << false;
+        QTest::newRow("clamp-low") << QByteArray("[EPUB]\nEpubLineSpacing=-1\n") << 0 << false;
+    }
+
+    void readsEbookLayoutOptions()
+    {
+        QFETCH(QByteArray, contents);
+        QFETCH(int, lineSpacing);
+        QFETCH(bool, ignoreBuiltinCss);
+        QTemporaryDir directory;
+        QVERIFY(directory.isValid());
+        const auto path = directory.filePath("config");
+        QVERIFY(writeFile(path, contents));
+        const auto actual = Cli::readLayoutConfig({ path });
+        QCOMPARE(static_cast<int>(actual.epub.lineSpacing), lineSpacing);
+        QCOMPARE(actual.epub.ignoreBuiltinCss, ignoreBuiltinCss);
+#ifdef HAVE_KDE_CONFIG
+        MuPDFNGSettings::self()->setSharedConfig(KSharedConfig::openConfig(path, KConfig::SimpleConfig));
+        Mu::Generator::Config::reloadSettings();
+        compareSettings(actual, Mu::Generator::Config::readWorkerSettings().documentSettings(0xFFFFFF));
+#endif // HAVE_KDE_CONFIG
     }
 
     void readsWorkerSettings()

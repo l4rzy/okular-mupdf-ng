@@ -44,6 +44,7 @@ enum class ExportFormat {
     Epub,
     Azw3,
     Markdown,
+    Html,
     Xfdf,
     Unknown,
 };
@@ -107,7 +108,7 @@ struct Command {
 [[nodiscard]] bool parsePageList(const std::string& text, std::vector<int>& pages, std::string& error);
 
 /// Infers the export format from the output path suffix (.pdf, .xfdf/.xml;
-/// case-insensitive, plus .epub, .azw3, .md and .markdown). Anything else yields ExportFormat::Unknown.
+/// case-insensitive, plus .epub, .azw3, .md, .markdown, .html and .htm). Anything else yields ExportFormat::Unknown.
 [[nodiscard]] ExportFormat exportFormatForSuffix(const std::string& path);
 
 } // namespace Mu::Tools::Cli

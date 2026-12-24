@@ -65,6 +65,7 @@ const ExportAction WorkerExports[] {
       "md",
       Model::ExportProfileId::Converted,
       ki18n("Export to Markdown finished.") },
+    { ki18n("HTML"), "text/html", "html", Model::ExportProfileId::Converted, ki18n("Export to HTML finished.") },
 };
 
 bool supportsExport(const std::vector<Model::OutputFormatInfo>& formats, const ExportAction& action)
