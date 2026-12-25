@@ -40,7 +40,6 @@ pkgbase = okular-mupdf-ng
 	depends = okular
 	depends = qt6-base
 	depends = zlib
-	conflicts = okular-mupdf-ng-dynamic
 	conflicts = okular-mupdf-ng-git
 	source = okular-mupdf-ng::git+https://github.com/l4rzy/okular-mupdf-ng.git#tag=v0.6.9
 	source = paperbox::git+https://github.com/l4rzy/paperbox

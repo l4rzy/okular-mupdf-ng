@@ -742,8 +742,7 @@ QString Main::generatorExtraDescription() const
             engineVersion = QString::fromStdString(workerVersion);
     }
 
-    QString result = m_paperboxClient.usesSystemMuPdf() ? i18n("MuPDF: %1 (system library)", engineVersion)
-                                                        : i18n("MuPDF: %1 (bundled, patched)", engineVersion);
+    QString result = i18n("MuPDF: %1 (bundled, patched)", engineVersion);
     const QString paperboxRevision = Mu::PAPERBOX_REVISION.empty()
         ? i18n("Unknown")
         : QString::fromLatin1(Mu::PAPERBOX_REVISION.data(), static_cast<qsizetype>(Mu::PAPERBOX_REVISION.size()));

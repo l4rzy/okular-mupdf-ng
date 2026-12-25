@@ -1,6 +1,6 @@
 # Maintainer: rzy <me@23ro.org>
 pkgbase=okular-mupdf-ng
-pkgname=(okular-mupdf-ng okular-mupdf-ng-dynamic)
+pkgname=okular-mupdf-ng
 _pkgname=okular-mupdf-ng
 # Keep the MuPDF version and checksum in sync with thirdparty/paperbox/cmake/mupdf.version.
 _mupdfver=1.28.7
@@ -10,25 +10,21 @@ pkgdesc="Secure and fast MuPDF-based Okular backend for PDF, ePUB, MOBI, AZW3, K
 arch=('x86_64')
 url="https://github.com/l4rzy/okular-mupdf-ng"
 license=('AGPL-3.0-or-later AND GPL-3.0-or-later AND OFL-1.1 AND BSD-2-Clause')
-# nss is required at configure time via pkg_check_modules(NSS REQUIRED); mupdf
-# provides the headers and pkg-config file for the dynamic variant; mold links
-# the two large static archives much faster than lld and is a hard requirement
-# so packaging stays deterministic.
+# nss is required at configure time via pkg_check_modules(NSS REQUIRED);
+# mold links the two large static archives much faster than lld and is a hard
+# requirement so packaging stays deterministic.
 # Keep cargo unversioned so rustup can provide it; Cargo enforces rust-version.
 makedepends=('brotli' 'cmake' 'extra-cmake-modules' 'freetype2'
              'gcc' 'git' 'jq'
-             'libjpeg-turbo' 'mold' 'mupdf' 'nss' 'pkgconf'
+             'libjpeg-turbo' 'mold' 'nss' 'pkgconf'
              'patch' 'qt6-tools' 'cargo')
-# The static package still links system FreeType, JPEG, Brotli, and zlib;
+# The package links system FreeType, JPEG, Brotli, and zlib;
 # JBIG2, OpenJPEG, and the other bundled libraries add no runtime dependencies.
-# Global depends describes the published static package and serves the pre-build
-# dependency check. The unpublished dynamic package overrides it below.
-_common_depends=('okular' 'qt6-base' 'nss' 'libmd' 'libseccomp')
 # Direct ELF dependencies of the installed CLI, worker, and generator (lddtree).
 depends=('brotli' 'freetype2' 'glibc' 'kconfig' 'kconfigwidgets'
          'kcoreaddons' 'ki18n' 'kio' 'kwidgetsaddons' 'kxmlgui' 'libjpeg-turbo'
          'libgcc' 'libmd' 'libseccomp' 'libstdc++' 'nspr' 'nss' 'okular' 'qt6-base' 'zlib')
-conflicts=(okular-mupdf-ng-dynamic okular-mupdf-ng-git)
+conflicts=('okular-mupdf-ng-git')
 # Replace the local Git URL with git+$url.git when the PKGBUILD is standalone.
 source=("$_pkgname::git+file://$startdir/.."
         'paperbox::git+https://github.com/l4rzy/paperbox'
@@ -58,60 +54,26 @@ prepare() {
 }
 
 build() {
-  # Single build directory flipped between link variants: only
-  # MuPDF-dependent targets (worker core, generator adapters, tests) recompile
-  # when USE_SYSTEM_MUPDF changes, while MuPDF-agnostic objects are reused.
-  # Each variant is staged before the flip overwrites it. The dynamic variant
-  # targets the system MuPDF package pinned by the dynamic variant dependency.
-  local _builddir="$srcdir/build-unified"
-  rm -rf "$srcdir/stage-static" "$srcdir/stage-dynamic"
+  local _builddir="$srcdir/build"
+  rm -rf "$_builddir" "$srcdir/stage"
   cmake -B "$_builddir" -S "$srcdir/$_pkgname" -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX="${_PREFIX}" \
     -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
     -DCMAKE_LINKER_TYPE=MOLD \
-    -DUSE_SYSTEM_MUPDF=OFF \
     -DBUILD_TESTING=ON
   cmake --build "$_builddir"
   ctest --test-dir "$_builddir" --output-on-failure
-  DESTDIR="$srcdir/stage-static" cmake --install "$_builddir"
-  cmake -B "$_builddir" -S "$srcdir/$_pkgname" -G Ninja \
-    -DCMAKE_BUILD_TYPE=None \
-    -DCMAKE_INSTALL_PREFIX="${_PREFIX}" \
-    -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
-    -DCMAKE_LINKER_TYPE=MOLD \
-    -DUSE_SYSTEM_MUPDF=ON \
-    -DBUILD_TESTING=ON
-  cmake --build "$_builddir"
-  ctest --test-dir "$_builddir" --output-on-failure
-  DESTDIR="$srcdir/stage-dynamic" cmake --install "$_builddir"
+  DESTDIR="$srcdir/stage" cmake --install "$_builddir"
 }
 
 check() {
-  # Tests already run per variant in build() before each staged install (the
-  # second build overwrites the first variant's binaries); just verify both
-  # stages were produced.
-  test -f "$srcdir/stage-static/${_PREFIX#/}/lib/okular-mupdf-ng/paperbox-worker" \
-    && test -f "$srcdir/stage-dynamic/${_PREFIX#/}/lib/okular-mupdf-ng/paperbox-worker"
-  test -f "$srcdir/stage-static/${_PREFIX#/}/share/okular-mupdf-ng/Allura-Regular.ttf" \
-    && test -f "$srcdir/stage-static/${_PREFIX#/}/share/doc/okular-mupdf-ng/Allura-OFL.txt" \
-    && test -f "$srcdir/stage-static/${_PREFIX#/}/share/doc/okular-mupdf-ng/MuPDF-COPYING"
-  test -f "$srcdir/stage-dynamic/${_PREFIX#/}/share/okular-mupdf-ng/Allura-Regular.ttf" \
-    && test -f "$srcdir/stage-dynamic/${_PREFIX#/}/share/doc/okular-mupdf-ng/Allura-OFL.txt" \
-    && test -f "$srcdir/stage-dynamic/${_PREFIX#/}/share/doc/okular-mupdf-ng/MuPDF-COPYING"
+  test -f "$srcdir/stage/${_PREFIX#/}/lib/okular-mupdf-ng/paperbox-worker" \
+    && test -f "$srcdir/stage/${_PREFIX#/}/share/okular-mupdf-ng/Allura-Regular.ttf" \
+    && test -f "$srcdir/stage/${_PREFIX#/}/share/doc/okular-mupdf-ng/Allura-OFL.txt" \
+    && test -f "$srcdir/stage/${_PREFIX#/}/share/doc/okular-mupdf-ng/MuPDF-COPYING"
 }
 
-package_okular-mupdf-ng() {
-  conflicts=(okular-mupdf-ng-dynamic okular-mupdf-ng-git)
-  cp -a "$srcdir/stage-static/." "$pkgdir"/
-}
-
-package_okular-mupdf-ng-dynamic() {
-  # The system MuPDF pulls its third-party libraries in transitively.
-  local mupdf_version
-  mupdf_version=$(pkg-config --modversion mupdf)
-  depends=("${_common_depends[@]}" "libmupdf=${mupdf_version}")
-  provides=(okular-mupdf-ng)
-  conflicts=(okular-mupdf-ng okular-mupdf-ng-git)
-  cp -a "$srcdir/stage-dynamic/." "$pkgdir"/
+package() {
+  cp -a "$srcdir/stage/." "$pkgdir"/
 }

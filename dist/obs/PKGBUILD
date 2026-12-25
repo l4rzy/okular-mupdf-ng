@@ -16,7 +16,7 @@ makedepends=('cmake>=3.20' 'extra-cmake-modules>=6.3.0' 'gcc' 'gettext'
              'make' 'ninja' 'patch' 'pkgconf' 'python' 'qt6-tools' 'rust>=1.91')
 checkdepends=('openssl' 'tesseract-data-eng' 'ttf-dejavu')
 optdepends=('tesseract-data-eng: English OCR language data; install other tesseract-data packages for additional languages')
-conflicts=('okular-mupdf-ng-dynamic' 'okular-mupdf-ng-git')
+conflicts=('okular-mupdf-ng-git')
 
 # Keep the MuPDF version and checksum in sync with thirdparty/paperbox/cmake/mupdf.version and _service.
 _mupdfver=1.28.7
@@ -52,7 +52,6 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DKDE_INSTALL_LIBDIR=lib \
     -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
-    -DUSE_SYSTEM_MUPDF=OFF \
     -DBUILD_TESTING=ON \
     -DENABLE_BUILD_TREE_WORKER=OFF \
     -DENABLE_MU_DEBUG=OFF \

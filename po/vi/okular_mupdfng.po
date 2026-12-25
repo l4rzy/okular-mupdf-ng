@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: okular-mupdf-ng\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 13:11-0500\n"
-"PO-Revision-Date: 2026-11-15 13:11-0500\n"
+"POT-Creation-Date: 2026-12-24 14:52-0500\n"
+"PO-Revision-Date: 2026-12-24 01:46-0500\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -19,276 +19,276 @@ msgstr ""
 msgid "Document unavailable"
 msgstr "Không thể hiển thị tài liệu"
 
-#: src/generator/config/settingswidget.cpp:49
+#: src/generator/config/settingswidget.cpp:51
 msgid ""
 "PDF form JavaScript support was disabled when this application was built."
 msgstr ""
 "Hỗ trợ JavaScript cho biểu mẫu PDF đã bị tắt khi biên dịch ứng dụng này."
 
-#: src/generator/config/settingswidget.cpp:53
-#: src/generator/config/settingswidget.cpp:89 src/generator/ui/actions.cpp:75
-#: src/generator/ui/actions.cpp:124 src/generator/ui/document_settings.cpp:283
+#: src/generator/config/settingswidget.cpp:55
+#: src/generator/config/settingswidget.cpp:91 src/generator/ui/actions.cpp:75
+#: src/generator/ui/actions.cpp:124 src/generator/ui/document_settings.cpp:282
 msgid "Off"
 msgstr "Tắt"
 
-#: src/generator/config/settingswidget.cpp:54 src/generator/ui/actions.cpp:75
+#: src/generator/config/settingswidget.cpp:56 src/generator/ui/actions.cpp:75
 msgid "Adaptive Size"
 msgstr "Kích thước thích ứng"
 
-#: src/generator/config/settingswidget.cpp:55
+#: src/generator/config/settingswidget.cpp:57
 msgid "Small"
 msgstr "Nhỏ"
 
-#: src/generator/config/settingswidget.cpp:56
+#: src/generator/config/settingswidget.cpp:58
 msgid "Large"
 msgstr "Lớn"
 
-#: src/generator/config/settingswidget.cpp:60
-#: src/generator/config/settingswidget.cpp:68
+#: src/generator/config/settingswidget.cpp:62
+#: src/generator/config/settingswidget.cpp:70
 msgid "Disabled"
 msgstr "Tắt"
 
-#: src/generator/config/settingswidget.cpp:61
-#: src/generator/config/settingswidget.cpp:69
+#: src/generator/config/settingswidget.cpp:63
+#: src/generator/config/settingswidget.cpp:71
 msgid "Minimum"
 msgstr "Tối thiểu"
 
-#: src/generator/config/settingswidget.cpp:62
-#: src/generator/config/settingswidget.cpp:70
+#: src/generator/config/settingswidget.cpp:64
+#: src/generator/config/settingswidget.cpp:72
 msgid "Low"
 msgstr "Thấp"
 
-#: src/generator/config/settingswidget.cpp:63
-#: src/generator/config/settingswidget.cpp:71
+#: src/generator/config/settingswidget.cpp:65
+#: src/generator/config/settingswidget.cpp:73
 msgid "Medium"
 msgstr "Trung bình"
 
-#: src/generator/config/settingswidget.cpp:64
-#: src/generator/config/settingswidget.cpp:72
+#: src/generator/config/settingswidget.cpp:66
+#: src/generator/config/settingswidget.cpp:74
 msgid "High"
 msgstr "Cao"
 
-#: src/generator/config/settingswidget.cpp:76
+#: src/generator/config/settingswidget.cpp:78
 msgid "Speed"
 msgstr "Tốc độ"
 
-#: src/generator/config/settingswidget.cpp:77
-#: src/generator/config/settingswidget.cpp:91
+#: src/generator/config/settingswidget.cpp:79
+#: src/generator/config/settingswidget.cpp:93
 msgid "Balanced"
 msgstr "Cân bằng"
 
-#: src/generator/config/settingswidget.cpp:78
-#: src/generator/ui/document_settings.cpp:294
+#: src/generator/config/settingswidget.cpp:80
+#: src/generator/ui/document_settings.cpp:293
 msgid "Quality"
 msgstr "Chất lượng"
 
-#: src/generator/config/settingswidget.cpp:82
+#: src/generator/config/settingswidget.cpp:84
 msgid "32 MiB"
 msgstr "32 MiB"
 
-#: src/generator/config/settingswidget.cpp:83
+#: src/generator/config/settingswidget.cpp:85
 msgid "64 MiB"
 msgstr "64 MiB"
 
-#: src/generator/config/settingswidget.cpp:84
+#: src/generator/config/settingswidget.cpp:86
 msgid "128 MiB"
 msgstr "128 MiB"
 
-#: src/generator/config/settingswidget.cpp:85
+#: src/generator/config/settingswidget.cpp:87
 msgid "256 MiB"
 msgstr "256 MiB"
 
-#: src/generator/config/settingswidget.cpp:90
+#: src/generator/config/settingswidget.cpp:92
 msgid "Conservative"
 msgstr "Thận trọng"
 
-#: src/generator/config/settingswidget.cpp:92
+#: src/generator/config/settingswidget.cpp:94
 msgid "Aggressive"
 msgstr "Mạnh"
 
-#: src/generator/config/settingswidget.cpp:96
+#: src/generator/config/settingswidget.cpp:98
 msgid "Relaxed"
 msgstr "Nới lỏng"
 
-#: src/generator/config/settingswidget.cpp:97
+#: src/generator/config/settingswidget.cpp:99
 msgid "Strict"
 msgstr "Nghiêm ngặt"
 
-#: src/generator/config/settingswidget.cpp:101
-#: src/generator/ui/document_settings.cpp:233
+#: src/generator/config/settingswidget.cpp:103
+#: src/generator/ui/document_settings.cpp:232
 msgid "A5 (148 × 210 mm)"
 msgstr "A5 (148 × 210 mm)"
 
-#: src/generator/config/settingswidget.cpp:102
-#: src/generator/ui/document_settings.cpp:234
+#: src/generator/config/settingswidget.cpp:104
+#: src/generator/ui/document_settings.cpp:233
 msgid "6×9 (152 × 229 mm)"
 msgstr "6×9 (152 × 229 mm)"
 
-#: src/generator/config/settingswidget.cpp:103
-#: src/generator/ui/document_settings.cpp:235
+#: src/generator/config/settingswidget.cpp:105
+#: src/generator/ui/document_settings.cpp:234
 msgid "B5 (176 × 250 mm)"
 msgstr "B5 (176 × 250 mm)"
 
-#: src/generator/config/settingswidget.cpp:104
-#: src/generator/ui/document_settings.cpp:236
+#: src/generator/config/settingswidget.cpp:106
+#: src/generator/ui/document_settings.cpp:235
 msgid "Letter (216 × 279 mm)"
 msgstr "Letter (216 × 279 mm)"
 
-#: src/generator/config/settingswidget.cpp:108
-#: src/generator/ui/document_settings.cpp:227
+#: src/generator/config/settingswidget.cpp:110
+#: src/generator/ui/document_settings.cpp:226
 msgid "Dense"
 msgstr "Sát"
 
-#: src/generator/config/settingswidget.cpp:109
-#: src/generator/ui/document_settings.cpp:228
+#: src/generator/config/settingswidget.cpp:111
+#: src/generator/ui/document_settings.cpp:227
 msgid "Normal"
 msgstr "Bình thường"
 
-#: src/generator/config/settingswidget.cpp:110
-#: src/generator/ui/document_settings.cpp:229
+#: src/generator/config/settingswidget.cpp:112
+#: src/generator/ui/document_settings.cpp:228
 msgid "Sparse"
 msgstr "Thưa"
 
-#: src/generator/config/settingswidget.cpp:114 src/generator/ui/actions.cpp:192
-#: src/generator/ui/document_settings.cpp:199
-#: src/generator/ui/document_settings.cpp:223 rc.cpp:30
+#: src/generator/config/settingswidget.cpp:116 src/generator/ui/actions.cpp:192
+#: src/generator/ui/document_settings.cpp:198
+#: src/generator/ui/document_settings.cpp:222 rc.cpp:30
 msgid "Default"
 msgstr "Mặc định"
 
-#: src/generator/config/settingswidget.cpp:115
-#: src/generator/ui/document_settings.cpp:223
+#: src/generator/config/settingswidget.cpp:117
+#: src/generator/ui/document_settings.cpp:222
 msgid "Serif"
 msgstr "Chữ có chân"
 
-#: src/generator/config/settingswidget.cpp:116
-#: src/generator/ui/document_settings.cpp:223
+#: src/generator/config/settingswidget.cpp:118
+#: src/generator/ui/document_settings.cpp:222
 msgid "Sans-serif"
 msgstr "Chữ không chân"
 
-#: src/generator/config/settingswidget.cpp:117
-#: src/generator/ui/document_settings.cpp:223
+#: src/generator/config/settingswidget.cpp:119
+#: src/generator/ui/document_settings.cpp:222
 msgid "Monospace"
 msgstr "Chữ đơn cách"
 
-#: src/generator/config/settingswidget.cpp:168
-#: src/generator/ui/document_settings.cpp:291
+#: src/generator/config/settingswidget.cpp:170
+#: src/generator/ui/document_settings.cpp:290
 msgid "Speed (150dpi)"
 msgstr "Tốc độ (150 dpi)"
 
-#: src/generator/config/settingswidget.cpp:169
-#: src/generator/ui/document_settings.cpp:292
+#: src/generator/config/settingswidget.cpp:171
+#: src/generator/ui/document_settings.cpp:291
 msgid "Balanced (225dpi)"
 msgstr "Cân bằng (225 dpi)"
 
-#: src/generator/config/settingswidget.cpp:170
-#: src/generator/ui/document_settings.cpp:293
+#: src/generator/config/settingswidget.cpp:172
+#: src/generator/ui/document_settings.cpp:292
 msgid "Accuracy (300dpi)"
 msgstr "Độ chính xác (300 dpi)"
 
-#: src/generator/config/settingswidget.cpp:174
-#: src/generator/ui/document_settings.cpp:297
+#: src/generator/config/settingswidget.cpp:176
+#: src/generator/ui/document_settings.cpp:296
 msgid "0 (Never)"
 msgstr "0 (Không bao giờ)"
 
-#: src/generator/config/settingswidget.cpp:175
-#: src/generator/ui/document_settings.cpp:297
+#: src/generator/config/settingswidget.cpp:177
+#: src/generator/ui/document_settings.cpp:296
 msgid "5 characters"
 msgstr "5 ký tự"
 
-#: src/generator/config/settingswidget.cpp:176
-#: src/generator/ui/document_settings.cpp:297
+#: src/generator/config/settingswidget.cpp:178
+#: src/generator/ui/document_settings.cpp:296
 msgid "20 characters"
 msgstr "20 ký tự"
 
-#: src/generator/config/settingswidget.cpp:177
-#: src/generator/ui/document_settings.cpp:297
+#: src/generator/config/settingswidget.cpp:179
+#: src/generator/ui/document_settings.cpp:296
 msgid "∞ (Always)"
 msgstr "∞ (Luôn luôn)"
 
-#: src/generator/config/settingswidget.cpp:183
+#: src/generator/config/settingswidget.cpp:185
 msgid "Complete"
 msgstr "Đầy đủ"
 
-#: src/generator/config/settingswidget.cpp:184
+#: src/generator/config/settingswidget.cpp:186
 msgid "Simple"
 msgstr "Đơn giản"
 
-#: src/generator/config/settingswidget.cpp:187
+#: src/generator/config/settingswidget.cpp:189
 msgid "None"
 msgstr "Không"
 
-#: src/generator/config/settingswidget.cpp:188
+#: src/generator/config/settingswidget.cpp:190
 #: src/generator/ui/window_menus.cpp:27 src/generator/ui/actions.cpp:65
 msgid "MuPDF"
 msgstr "MuPDF"
 
-#: src/generator/config/settingswidget.cpp:189
+#: src/generator/config/settingswidget.cpp:191
 msgid "Okular"
 msgstr "Okular"
 
-#: src/generator/config/settingswidget.cpp:215
+#: src/generator/config/settingswidget.cpp:217
 msgid "Automatically removes cached files older than %1 day."
 msgid_plural "Automatically removes cached files older than %1 days."
 msgstr[0] "Tự động xóa các tệp bộ nhớ đệm cũ hơn %1 ngày."
 
-#: src/generator/config/settingswidget.cpp:221
-#: src/generator/config/settingswidget.cpp:249
+#: src/generator/config/settingswidget.cpp:223
+#: src/generator/config/settingswidget.cpp:259
 msgid "Vacuum PDF TOCs"
 msgstr "Dọn dẹp mục lục PDF"
 
-#: src/generator/config/settingswidget.cpp:222
-#: src/generator/config/settingswidget.cpp:250
+#: src/generator/config/settingswidget.cpp:224
+#: src/generator/config/settingswidget.cpp:260
 msgid "Vacuum ePUB Accels"
 msgstr "Dọn dẹp dữ liệu tăng tốc ePUB"
 
-#: src/generator/config/settingswidget.cpp:223
-#: src/generator/config/settingswidget.cpp:251
+#: src/generator/config/settingswidget.cpp:225
+#: src/generator/config/settingswidget.cpp:261
 msgid "Vacuum OCR"
 msgstr "Dọn dẹp bộ nhớ đệm OCR"
 
-#: src/generator/config/settingswidget.cpp:225
+#: src/generator/config/settingswidget.cpp:227
 msgid "Vacuum All"
 msgstr "Dọn dẹp tất cả"
 
-#: src/generator/config/settingswidget.cpp:244
+#: src/generator/config/settingswidget.cpp:256
 msgctxt "Cache cleanup action and its storage size"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: src/generator/config/settingswidget.cpp:261
+#: src/generator/config/settingswidget.cpp:270
 msgid "Vacuuming…"
 msgstr "Đang dọn dẹp…"
 
-#: src/generator/config/settingswidget.cpp:261
+#: src/generator/config/settingswidget.cpp:270
 msgid "Calculating…"
 msgstr "Đang tính…"
 
-#: src/generator/config/settingswidget.cpp:268 rc.cpp:75
+#: src/generator/config/settingswidget.cpp:277 rc.cpp:75
 msgid "Click to calculate cache storage size"
 msgstr "Nhấn để tính dung lượng bộ nhớ đệm"
 
-#: src/generator/config/settingswidget.cpp:271
+#: src/generator/config/settingswidget.cpp:280
 msgid "No cache files to remove."
 msgstr "Không có tệp bộ nhớ đệm để xóa."
 
-#: src/generator/config/settingswidget.cpp:273
+#: src/generator/config/settingswidget.cpp:282
 msgid "Some cache files could not be cleaned up."
 msgstr "Không thể dọn dẹp một số tệp bộ nhớ đệm."
 
-#: src/generator/config/settingswidget.cpp:275
+#: src/generator/config/settingswidget.cpp:284
 msgid "Removed %1 cached file."
 msgid_plural "Removed %1 cached files."
 msgstr[0] "Đã xóa %1 tệp bộ nhớ đệm."
 
-#: src/generator/config/settingswidget.cpp:279
+#: src/generator/config/settingswidget.cpp:288
 msgid "Could not calculate cache storage size."
 msgstr "Không thể tính dung lượng bộ nhớ đệm."
 
-#: src/generator/config/settingswidget.cpp:282
+#: src/generator/config/settingswidget.cpp:291
 msgid "Using %1"
 msgstr "Đang dùng %1"
 
-#: src/generator/config/settingswidget.cpp:310
+#: src/generator/config/settingswidget.cpp:319
 msgid ""
 "Smooth the edges of vector graphics. Higher levels improve smoothness but "
 "require more processing."
@@ -296,7 +296,7 @@ msgstr ""
 "Làm mịn các cạnh của đồ họa vector. Mức cao hơn cho cạnh mịn hơn nhưng cần "
 "xử lý nhiều hơn."
 
-#: src/generator/config/settingswidget.cpp:312
+#: src/generator/config/settingswidget.cpp:321
 msgid ""
 "Smooth the edges of text. Higher levels improve smoothness but require more "
 "processing."
@@ -304,15 +304,15 @@ msgstr ""
 "Làm mịn các cạnh của chữ. Mức cao hơn cho chữ mịn hơn nhưng cần xử lý nhiều "
 "hơn."
 
-#: src/generator/config/settingswidget.cpp:314
+#: src/generator/config/settingswidget.cpp:323
 msgid "Choose the balance between image rendering speed and quality."
 msgstr "Chọn mức cân bằng giữa tốc độ và chất lượng hiển thị hình ảnh."
 
-#: src/generator/config/settingswidget.cpp:315
+#: src/generator/config/settingswidget.cpp:324
 msgid "Smooth images when scaling them to reduce jagged edges."
 msgstr "Làm mịn hình ảnh khi thay đổi kích thước để giảm răng cưa."
 
-#: src/generator/config/settingswidget.cpp:317
+#: src/generator/config/settingswidget.cpp:326
 msgid ""
 "Preview how overlapping inks appear in a PDF. This affects viewing only; "
 "printing is unchanged."
@@ -320,7 +320,7 @@ msgstr ""
 "Xem trước cách các lớp mực chồng lên nhau hiển thị trong PDF. Chỉ ảnh hưởng "
 "đến việc xem; không thay đổi khi in."
 
-#: src/generator/config/settingswidget.cpp:319
+#: src/generator/config/settingswidget.cpp:328
 msgid ""
 "Limit the worker’s rendering cache memory. This is not a limit on total "
 "process memory usage."
@@ -328,11 +328,11 @@ msgstr ""
 "Giới hạn bộ nhớ đệm hiển thị của worker. Đây không phải là giới hạn tổng bộ "
 "nhớ mà tiến trình sử dụng."
 
-#: src/generator/config/settingswidget.cpp:321
+#: src/generator/config/settingswidget.cpp:330
 msgid "Choose how eagerly the worker releases cached memory while idle."
 msgstr "Chọn mức độ giải phóng bộ nhớ đệm của worker khi ở trạng thái nghỉ."
 
-#: src/generator/config/settingswidget.cpp:323
+#: src/generator/config/settingswidget.cpp:332
 msgid ""
 "Stop rendering pages that are no longer needed. When disabled, rendering "
 "finishes before obsolete results are discarded."
@@ -340,7 +340,7 @@ msgstr ""
 "Dừng kết xuất các trang không còn cần thiết. Khi tắt, quá trình kết xuất sẽ "
 "hoàn tất trước khi các kết quả không còn cần thiết bị loại bỏ."
 
-#: src/generator/config/settingswidget.cpp:326
+#: src/generator/config/settingswidget.cpp:335
 msgid ""
 "Strict refuses to process documents unless the worker sandbox is fully "
 "hardened on this host."
@@ -348,13 +348,13 @@ msgstr ""
 "Chế độ Nghiêm ngặt từ chối xử lý tài liệu nếu hộp cát của worker chưa được "
 "gia cố đầy đủ trên máy này."
 
-#: src/generator/config/settingswidget.cpp:328
+#: src/generator/config/settingswidget.cpp:337
 msgid ""
 "Show a notification when the worker sandbox cannot provide its full "
 "protection."
 msgstr "Hiện thông báo khi hộp cát của worker không thể bảo vệ đầy đủ."
 
-#: src/generator/config/settingswidget.cpp:330
+#: src/generator/config/settingswidget.cpp:339
 msgid ""
 "Preview internal link destinations on hover. Adaptive Size adapts to the "
 "Okular window and the current page rendering scale."
@@ -362,7 +362,7 @@ msgstr ""
 "Xem trước trang đích của liên kết nội bộ khi di chuột. Chế độ kích thước "
 "thích ứng điều chỉnh theo cửa sổ Okular và tỷ lệ kết xuất trang hiện tại."
 
-#: src/generator/config/settingswidget.cpp:333
+#: src/generator/config/settingswidget.cpp:342
 msgid ""
 "Infer a table of contents from document headings when an embedded table of "
 "contents is absent. Generation may delay opening. Changes apply when the "
@@ -372,7 +372,7 @@ msgstr ""
 "nhúng. Việc tạo mục lục có thể làm chậm quá trình mở tài liệu. Thay đổi có "
 "hiệu lực khi mở lại tài liệu."
 
-#: src/generator/config/settingswidget.cpp:337
+#: src/generator/config/settingswidget.cpp:346
 msgid ""
 "Run JavaScript embedded in PDF forms. Disabled by default; enable only for "
 "documents you trust."
@@ -380,7 +380,7 @@ msgstr ""
 "Chạy JavaScript nhúng trong biểu mẫu PDF. Tắt theo mặc định; chỉ bật cho tài "
 "liệu mà bạn tin cậy."
 
-#: src/generator/config/settingswidget.cpp:339
+#: src/generator/config/settingswidget.cpp:348
 msgid ""
 "Select an installed Tesseract model for recognizing text in scanned pages. "
 "OCR is disabled when no usable model is available."
@@ -388,28 +388,28 @@ msgstr ""
 "Chọn mô hình Tesseract đã cài đặt để nhận dạng chữ trên các trang quét. OCR "
 "bị tắt khi không có mô hình dùng được."
 
-#: src/generator/config/settingswidget.cpp:342
+#: src/generator/config/settingswidget.cpp:351
 msgid "Choose OCR resolution. Higher resolution requires more processing."
 msgstr "Chọn độ phân giải OCR. Độ phân giải cao hơn cần xử lý nhiều hơn."
 
-#: src/generator/config/settingswidget.cpp:345
+#: src/generator/config/settingswidget.cpp:354
 msgid ""
 "Automatically run OCR when the page contains fewer extracted characters than "
 "the selected threshold."
 msgstr ""
 "Tự động chạy OCR khi số ký tự trích xuất trên trang ít hơn ngưỡng đã chọn."
 
-#: src/generator/config/settingswidget.cpp:346
+#: src/generator/config/settingswidget.cpp:355
 msgid "Show notifications about OCR progress and results."
 msgstr "Hiện thông báo về tiến độ và kết quả OCR."
 
-#: src/generator/config/settingswidget.cpp:348
+#: src/generator/config/settingswidget.cpp:357
 msgid ""
 "Use the default NSS certificate database for signing and validating "
 "signatures."
 msgstr "Dùng cơ sở dữ liệu chứng chỉ NSS mặc định để ký và xác thực chữ ký."
 
-#: src/generator/config/settingswidget.cpp:350
+#: src/generator/config/settingswidget.cpp:359
 msgid ""
 "Use an existing local NSS certificate database directory for signing and "
 "validating signatures."
@@ -417,7 +417,7 @@ msgstr ""
 "Dùng thư mục cơ sở dữ liệu chứng chỉ NSS có sẵn trên máy để ký và xác thực "
 "chữ ký."
 
-#: src/generator/config/settingswidget.cpp:353
+#: src/generator/config/settingswidget.cpp:362
 msgid ""
 "Open the certificate manager for the active NSS database to add, inspect, or "
 "delete certificates."
@@ -425,7 +425,7 @@ msgstr ""
 "Mở trình quản lý chứng chỉ của cơ sở dữ liệu NSS đang dùng để thêm, xem hoặc "
 "xóa chứng chỉ."
 
-#: src/generator/config/settingswidget.cpp:355
+#: src/generator/config/settingswidget.cpp:364
 msgid ""
 "Check certificate revocation while validating signatures. An unreachable "
 "OCSP responder does not invalidate signatures."
@@ -433,23 +433,23 @@ msgstr ""
 "Kiểm tra trạng thái thu hồi chứng chỉ khi xác thực chữ ký. Không liên lạc "
 "được với máy chủ OCSP không làm chữ ký mất hiệu lực."
 
-#: src/generator/config/settingswidget.cpp:358
+#: src/generator/config/settingswidget.cpp:367
 msgid "Choose the appearance of signatures added to the document."
 msgstr "Chọn kiểu hiển thị của chữ ký được thêm vào tài liệu."
 
-#: src/generator/config/settingswidget.cpp:360
+#: src/generator/config/settingswidget.cpp:369
 msgid "Render the signature appearance timestamp in UTC instead of local time."
 msgstr "Hiển thị dấu thời gian trên chữ ký theo UTC thay vì giờ địa phương."
 
-#: src/generator/config/settingswidget.cpp:362
+#: src/generator/config/settingswidget.cpp:371
 msgid "Choose an emblem to include in the signature appearance."
 msgstr "Chọn biểu tượng để hiển thị trong chữ ký."
 
-#: src/generator/config/settingswidget.cpp:363
+#: src/generator/config/settingswidget.cpp:372
 msgid "Draw a border around the signed signature appearance."
 msgstr "Vẽ đường viền quanh phần hiển thị chữ ký đã ký."
 
-#: src/generator/config/settingswidget.cpp:365
+#: src/generator/config/settingswidget.cpp:374
 msgid ""
 "Preview the selected signature profile, emblem, and time format using sample "
 "identity data."
@@ -457,46 +457,46 @@ msgstr ""
 "Xem trước kiểu chữ ký, biểu tượng và định dạng thời gian đã chọn bằng thông "
 "tin danh tính mẫu."
 
-#: src/generator/config/settingswidget.cpp:367
+#: src/generator/config/settingswidget.cpp:376
 msgid "Set the base font size for ePUB text."
 msgstr "Đặt cỡ chữ cơ bản cho văn bản ePUB."
 
-#: src/generator/config/settingswidget.cpp:369
+#: src/generator/config/settingswidget.cpp:378
 msgid ""
 "Choose the base font family for ePUB text. Default uses the document’s font "
 "selection."
 msgstr ""
 "Chọn phông chữ cơ bản cho văn bản ePUB. Mặc định dùng phông chữ của tài liệu."
 
-#: src/generator/config/settingswidget.cpp:371
+#: src/generator/config/settingswidget.cpp:380
 msgid "Choose the page dimensions used to lay out ePUB content."
 msgstr "Chọn kích thước trang để dàn nội dung ePUB."
 
-#: src/generator/config/settingswidget.cpp:373
+#: src/generator/config/settingswidget.cpp:382
 msgid "Customize ePUB appearance with CSS rules."
 msgstr "Tùy chỉnh cách hiển thị ePUB bằng các quy tắc CSS."
 
-#: src/generator/config/settingswidget.cpp:384
+#: src/generator/config/settingswidget.cpp:393
 msgid "Custom CSS (configured)"
 msgstr "CSS tùy chỉnh (đã cấu hình)"
 
-#: src/generator/config/settingswidget.cpp:384
-#: src/generator/ui/document_settings.cpp:241 rc.cpp:153
+#: src/generator/config/settingswidget.cpp:393
+#: src/generator/ui/document_settings.cpp:240 rc.cpp:153
 msgid "Custom CSS"
 msgstr "CSS tùy chỉnh"
 
-#: src/generator/config/settingswidget.cpp:392
+#: src/generator/config/settingswidget.cpp:401
 msgid "NSS database unavailable"
 msgstr "Không có cơ sở dữ liệu NSS"
 
-#: src/generator/config/settingswidget.cpp:394
+#: src/generator/config/settingswidget.cpp:403
 msgid "Manage Certificates - %1"
 msgstr "Quản lý chứng chỉ - %1"
 
 #: src/generator/config/certmanager/manager_dialog.cpp:45
 #: src/generator/config/certmanager/manager_dialog.cpp:162
-#: src/generator/mupdfng.cpp:742 src/generator/mupdfng.cpp:764
-#: src/generator/mupdfng.cpp:812
+#: src/generator/mupdfng.cpp:738 src/generator/mupdfng.cpp:747
+#: src/generator/mupdfng.cpp:763 src/generator/mupdfng.cpp:811
 msgid "Unknown"
 msgstr "Không xác định"
 
@@ -785,11 +785,11 @@ msgstr ""
 msgid "Create"
 msgstr "Tạo"
 
-#: src/generator/mupdfng.cpp:125
+#: src/generator/mupdfng.cpp:129
 msgid "Document operation failed: %1"
 msgstr "Thao tác với tài liệu không thành công: %1"
 
-#: src/generator/mupdfng.cpp:182
+#: src/generator/mupdfng.cpp:187
 msgid ""
 "The document renderer stopped while unsaved form and annotation changes were "
 "present. Those changes were lost."
@@ -797,7 +797,7 @@ msgstr ""
 "Bộ kết xuất tài liệu đã dừng khi còn thay đổi biểu mẫu và chú thích chưa "
 "lưu. Các thay đổi đó đã bị mất."
 
-#: src/generator/mupdfng.cpp:186
+#: src/generator/mupdfng.cpp:191
 msgid ""
 "The document renderer stopped while unsaved form changes were present. Those "
 "changes were lost."
@@ -805,7 +805,7 @@ msgstr ""
 "Bộ kết xuất tài liệu đã dừng khi còn thay đổi biểu mẫu chưa lưu. Các thay "
 "đổi đó đã bị mất."
 
-#: src/generator/mupdfng.cpp:187
+#: src/generator/mupdfng.cpp:192
 msgid ""
 "The document renderer stopped while unsaved annotation changes were present. "
 "Those changes were lost."
@@ -813,7 +813,7 @@ msgstr ""
 "Bộ kết xuất tài liệu đã dừng khi còn thay đổi chú thích chưa lưu. Các thay "
 "đổi đó đã bị mất."
 
-#: src/generator/mupdfng.cpp:222
+#: src/generator/mupdfng.cpp:227
 msgid ""
 "The document renderer restarted but the document could not be reopened. "
 "Restart Okular to try again."
@@ -821,37 +821,37 @@ msgstr ""
 "Bộ kết xuất tài liệu đã khởi động lại nhưng không thể mở lại tài liệu. Hãy "
 "khởi động lại Okular để thử lại."
 
-#: src/generator/mupdfng.cpp:233
+#: src/generator/mupdfng.cpp:238
 msgid "The document renderer stopped responding. Restart Okular to try again."
 msgstr ""
 "Bộ kết xuất tài liệu đã ngừng phản hồi. Hãy khởi động lại Okular để thử lại."
 
-#: src/generator/mupdfng.cpp:266
+#: src/generator/mupdfng.cpp:271
 msgid "Creating PDF pages: %1 of %2…"
 msgstr "Đang tạo trang PDF: %1 trên %2…"
 
-#: src/generator/mupdfng.cpp:269
+#: src/generator/mupdfng.cpp:274
 msgid "Finalizing PDF…"
 msgstr "Đang hoàn tất PDF…"
 
-#: src/generator/mupdfng.cpp:273 src/generator/export.cpp:46
+#: src/generator/mupdfng.cpp:279 src/generator/export.cpp:46
 msgid "Export to PDF finished."
 msgstr "Đã hoàn tất kết xuất PDF"
 
-#: src/generator/mupdfng.cpp:277
+#: src/generator/mupdfng.cpp:283
 msgid "Export to PDF failed: %1"
 msgstr "Xuất PDF không thành công: %1"
 
-#: src/generator/mupdfng.cpp:295
+#: src/generator/mupdfng.cpp:299
 msgid "OCR failed for page %1"
 msgstr "OCR không thành công trên trang %1"
 
-#: src/generator/mupdfng.cpp:398
+#: src/generator/mupdfng.cpp:405
 msgid ""
 "PDF JavaScript will be enabled or disabled when this document is next opened."
 msgstr "JavaScript trong PDF sẽ được bật hoặc tắt khi bạn mở lại tài liệu này."
 
-#: src/generator/mupdfng.cpp:419
+#: src/generator/mupdfng.cpp:427
 msgid ""
 "The PDF could not be refreshed after changing its JavaScript setting. "
 "Restart Okular."
@@ -859,7 +859,7 @@ msgstr ""
 "Không thể tải lại PDF sau khi đổi cài đặt JavaScript. Hãy khởi động lại "
 "Okular."
 
-#: src/generator/mupdfng.cpp:445
+#: src/generator/mupdfng.cpp:455
 msgid ""
 "Strict sandbox enforcement cannot be enabled while unsaved changes are "
 "present. Restart Okular after saving or discarding those changes."
@@ -867,23 +867,23 @@ msgstr ""
 "Không thể bật chế độ thực thi hộp cát nghiêm ngặt khi còn thay đổi chưa lưu. "
 "Hãy lưu hoặc hủy các thay đổi đó rồi khởi động lại Okular."
 
-#: src/generator/mupdfng.cpp:479
+#: src/generator/mupdfng.cpp:488
 msgid "MuPDF-NG"
 msgstr "MuPDF-NG"
 
-#: src/generator/mupdfng.cpp:481
+#: src/generator/mupdfng.cpp:488
 msgid "MuPDF-NG Configuration"
 msgstr "Cấu hình MuPDF-NG"
 
-#: src/generator/mupdfng.cpp:486
+#: src/generator/mupdfng.cpp:493
 msgid "Restart needed"
 msgstr "Cần khởi động lại"
 
-#: src/generator/mupdfng.cpp:486
+#: src/generator/mupdfng.cpp:493
 msgid "You need to restart Okular to apply this change."
 msgstr "Bạn cần khởi động lại Okular để áp dụng thay đổi này."
 
-#: src/generator/mupdfng.cpp:714
+#: src/generator/mupdfng.cpp:710
 msgid ""
 "Some errors were found in the document, Okular might not be able to show the "
 "content correctly"
@@ -891,7 +891,7 @@ msgstr ""
 "Đã phát hiện một số lỗi trong tài liệu; Okular có thể không hiển thị nội "
 "dung chính xác"
 
-#: src/generator/mupdfng.cpp:727
+#: src/generator/mupdfng.cpp:723
 msgid ""
 "[WARN] The MuPDF worker is partially hardened: Okular's protection is "
 "limited."
@@ -899,7 +899,7 @@ msgstr ""
 "[CẢNH BÁO] Worker MuPDF chỉ được gia cố một phần: khả năng bảo vệ của Okular "
 "bị hạn chế."
 
-#: src/generator/mupdfng.cpp:729
+#: src/generator/mupdfng.cpp:725
 msgid ""
 "[CRIT] The MuPDF worker is unconfined: Okular will not be able to protect "
 "you from malicious documents."
@@ -907,47 +907,47 @@ msgstr ""
 "[NGHIÊM TRỌNG] Worker MuPDF không bị giới hạn: Okular không thể bảo vệ bạn "
 "khỏi tài liệu độc hại."
 
-#: src/generator/mupdfng.cpp:749
-msgid "MuPDF: %1 (system library)"
-msgstr "MuPDF: %1 (thư viện hệ thống)"
-
-#: src/generator/mupdfng.cpp:750
+#: src/generator/mupdfng.cpp:745
 msgid "MuPDF: %1 (bundled, patched)"
 msgstr "MuPDF: %1 (đi kèm, đã vá lỗi)"
 
-#: src/generator/mupdfng.cpp:753
+#: src/generator/mupdfng.cpp:749
+msgid "Paperbox revision: %1"
+msgstr "Bản sửa đổi Paperbox: %1"
+
+#: src/generator/mupdfng.cpp:752
 msgid "[git build: %1]"
 msgstr "[Bản dựng Git: %1]"
 
-#: src/generator/mupdfng.cpp:758
+#: src/generator/mupdfng.cpp:757
 msgid "Sandbox: Fully hardened [OK]"
 msgstr "Hộp cát: Được gia cố đầy đủ [OK]"
 
-#: src/generator/mupdfng.cpp:760
+#: src/generator/mupdfng.cpp:759
 msgid "Sandbox: Partially hardened [WARN]"
 msgstr "Hộp cát: Được gia cố một phần [CẢNH BÁO]"
 
-#: src/generator/mupdfng.cpp:762
+#: src/generator/mupdfng.cpp:761
 msgid "Sandbox: Unconfined [CRIT]"
 msgstr "Hộp cát: Không bị giới hạn [NGHIÊM TRỌNG]"
 
-#: src/generator/mupdfng.cpp:765
+#: src/generator/mupdfng.cpp:764
 msgid "Sandbox profile: %1"
 msgstr "Profile hộp cát: %1"
 
-#: src/generator/mupdfng.cpp:770
+#: src/generator/mupdfng.cpp:769
 msgid "unknown"
 msgstr "không xác định"
 
-#: src/generator/mupdfng.cpp:771
+#: src/generator/mupdfng.cpp:770
 msgid "Worker memory: %1"
 msgstr "Bộ nhớ worker: %1"
 
-#: src/generator/mupdfng.cpp:774
+#: src/generator/mupdfng.cpp:773
 msgid "Worker restarts: %1"
 msgstr "Số lần khởi động lại worker: %1"
 
-#: src/generator/mupdfng.cpp:809
+#: src/generator/mupdfng.cpp:808
 msgid ""
 "The worker sandbox is not fully hardened and sandbox enforcement is Strict.\n"
 "To open this document, switch Sandbox Enforcement to Relaxed. This will "
@@ -960,7 +960,7 @@ msgstr ""
 "tác này sẽ giảm mức bảo vệ.\n"
 "Lỗi: %1"
 
-#: src/generator/mupdfng.cpp:913
+#: src/generator/mupdfng.cpp:912
 msgid "Switched to Relaxed enforcement. Please reopen the document manually."
 msgstr ""
 "Đã chuyển sang chế độ thực thi Nới lỏng. Vui lòng mở lại tài liệu theo cách "
@@ -972,44 +972,44 @@ msgid ""
 msgstr ""
 "Không thể tải lại tài liệu sau khi lưu. Hãy khởi động lại Okular để tiếp tục."
 
-#: src/generator/mupdfng.cpp:1032
+#: src/generator/mupdfng.cpp:1028
 msgid "OCR completed for page %1"
 msgstr "Đã hoàn tất OCR cho trang %1"
 
-#: src/generator/mupdfng.cpp:1237
+#: src/generator/mupdfng.cpp:1243
 msgid "Format"
 msgstr "Định dạng"
 
-#: src/generator/mupdfng.cpp:1240 rc.cpp:60
+#: src/generator/mupdfng.cpp:1246 rc.cpp:60
 msgid "Security"
 msgstr "Bảo mật"
 
-#: src/generator/mupdfng.cpp:1242
+#: src/generator/mupdfng.cpp:1248
 msgid "Yes"
 msgstr "Có"
 
-#: src/generator/mupdfng.cpp:1242
+#: src/generator/mupdfng.cpp:1248
 msgid "No"
 msgstr "Không"
 
-#: src/generator/mupdfng.cpp:1243
+#: src/generator/mupdfng.cpp:1249
 msgid "Optimized"
 msgstr "Đã tối ưu hóa"
 
-#: src/generator/mupdfng.cpp:1246
+#: src/generator/mupdfng.cpp:1252
 msgid "Signed (%1 signature)"
 msgid_plural "Signed (%1 signatures)"
 msgstr[0] "Đã ký (%1 chữ ký)"
 
-#: src/generator/mupdfng.cpp:1246
+#: src/generator/mupdfng.cpp:1253
 msgid "Not Signed"
 msgstr "Chưa ký"
 
-#: src/generator/mupdfng.cpp:1247
+#: src/generator/mupdfng.cpp:1254
 msgid "Digital Signatures"
 msgstr "Chữ ký số"
 
-#: src/generator/mupdfng.cpp:1284
+#: src/generator/mupdfng.cpp:1287
 msgid ""
 "This document has no embedded table of contents. A generated table of "
 "contents is being used."
@@ -1017,63 +1017,67 @@ msgstr ""
 "Tài liệu này không có mục lục nhúng. Một mục lục được tạo tự động đang được "
 "sử dụng."
 
-#: src/generator/mupdfng.cpp:1496 src/generator/mupdfng.cpp:1520
+#: src/generator/mupdfng.cpp:1499 src/generator/mupdfng.cpp:1523
 msgid "The PDF layers could not be loaded."
 msgstr "Không thể tải các lớp PDF."
 
-#: src/generator/mupdfng.cpp:1508
+#: src/generator/mupdfng.cpp:1511
 msgid "The PDF layer visibility could not be changed."
 msgstr "Không thể thay đổi trạng thái hiển thị của lớp PDF."
 
-#: src/generator/mupdfng.cpp:1716
+#: src/generator/mupdfng.cpp:1715
 msgid "Strict sandbox enforcement blocks this document."
 msgstr "Chế độ thực thi hộp cát nghiêm ngặt đã chặn tài liệu này."
 
-#: src/generator/mupdfng.cpp:1717 src/generator/mupdfng.cpp:1728
+#: src/generator/mupdfng.cpp:1716 src/generator/mupdfng.cpp:1727
 msgid "MuPDF worker is unavailable."
 msgstr "Worker MuPDF không khả dụng."
 
-#: src/generator/mupdfng.cpp:1724
+#: src/generator/mupdfng.cpp:1723
 msgid "Failed to save PDF document."
 msgstr "Không thể lưu tài liệu PDF."
 
-#: src/generator/ui/xfdf_import.cpp:39
+#: src/generator/mupdfng.cpp:1854
+msgid "This document does not support signing."
+msgstr "Tài liệu này không hỗ trợ ký."
+
+#: src/generator/ui/xfdf_import.cpp:40
 msgid "Import Annotations from XFDF"
 msgstr "Nhập chú thích từ XFDF"
 
-#: src/generator/ui/xfdf_import.cpp:41
+#: src/generator/ui/xfdf_import.cpp:42
 msgid "XFDF annotation files (*.xfdf *.xml)"
 msgstr "Tệp chú thích XFDF (*.xfdf *.xml)"
 
-#: src/generator/ui/xfdf_import.cpp:52 src/generator/ui/xfdf_import.cpp:64
+#: src/generator/ui/xfdf_import.cpp:53 src/generator/ui/xfdf_import.cpp:65
 msgid "Could not open the XFDF file: %1"
 msgstr "Không thể mở tệp XFDF: %1"
 
-#: src/generator/ui/xfdf_import.cpp:59
+#: src/generator/ui/xfdf_import.cpp:60
 msgid "Select a regular XFDF or XML file."
 msgstr "Chọn một tệp XFDF hoặc XML thông thường."
 
-#: src/generator/ui/xfdf_import.cpp:69
+#: src/generator/ui/xfdf_import.cpp:70
 msgid "The XFDF file exceeds the 16 MiB size limit."
 msgstr "Tệp XFDF vượt quá giới hạn kích thước 16 MiB."
 
-#: src/generator/ui/xfdf_import.cpp:73
+#: src/generator/ui/xfdf_import.cpp:74
 msgid "Could not read the XFDF file: %1"
 msgstr "Không thể đọc tệp XFDF: %1"
 
-#: src/generator/ui/xfdf_import.cpp:83
+#: src/generator/ui/xfdf_import.cpp:84
 msgid "XFDF import does not support rotated PDF pages."
 msgstr "Nhập XFDF không hỗ trợ các trang PDF được xoay."
 
-#: src/generator/ui/xfdf_import.cpp:84
+#: src/generator/ui/xfdf_import.cpp:85
 msgid "Could not check PDF page rotation for XFDF import."
 msgstr "Không thể kiểm tra góc xoay trang PDF để nhập XFDF."
 
-#: src/generator/ui/xfdf_import.cpp:92
+#: src/generator/ui/xfdf_import.cpp:93
 msgid "Could not import XFDF: %1"
 msgstr "Không thể nhập XFDF: %1"
 
-#: src/generator/ui/xfdf_import.cpp:135
+#: src/generator/ui/xfdf_import.cpp:136
 msgid ""
 "XFDF import stopped after %1 annotations. The remaining annotations were not "
 "added."
@@ -1081,12 +1085,12 @@ msgstr ""
 "Quá trình nhập XFDF đã dừng sau %1 chú thích. Các chú thích còn lại chưa "
 "được thêm."
 
-#: src/generator/ui/xfdf_import.cpp:140
+#: src/generator/ui/xfdf_import.cpp:141
 msgid "No supported annotations were found in the XFDF file (%1 skipped)."
 msgstr ""
 "Không tìm thấy chú thích được hỗ trợ trong tệp XFDF (đã bỏ qua %1 chú thích)."
 
-#: src/generator/ui/xfdf_import.cpp:143
+#: src/generator/ui/xfdf_import.cpp:144
 msgid "Imported %1 annotation from XFDF (%2 skipped)."
 msgid_plural "Imported %1 annotations from XFDF (%2 skipped)."
 msgstr[0] "Đã nhập %1 chú thích từ XFDF (đã bỏ qua %2 chú thích)."
@@ -1172,15 +1176,15 @@ msgid "Import Annotations from XFDF…"
 msgstr "Nhập chú thích từ XFDF…"
 
 #: src/generator/ui/actions.cpp:110 src/generator/ui/actions.cpp:287
-#: src/generator/ui/document_settings.cpp:272
-#: src/generator/ui/document_settings.cpp:364
+#: src/generator/ui/document_settings.cpp:271
+#: src/generator/ui/document_settings.cpp:363
 msgid "Tesseract OCR"
 msgstr "OCR Tesseract"
 
 #: src/generator/ui/actions.cpp:123 src/generator/ui/actions.cpp:191
-#: src/generator/ui/document_settings.cpp:200
-#: src/generator/ui/document_settings.cpp:211
-#: src/generator/ui/document_settings.cpp:275
+#: src/generator/ui/document_settings.cpp:199
+#: src/generator/ui/document_settings.cpp:210
+#: src/generator/ui/document_settings.cpp:274
 msgid "Use Global"
 msgstr "Dùng thiết lập chung"
 
@@ -1209,23 +1213,23 @@ msgid "Toggle Tesseract OCR"
 msgstr "Bật/tắt OCR Tesseract"
 
 #: src/generator/ui/actions.cpp:176 src/generator/ui/actions.cpp:263
-#: src/generator/ui/document_settings.cpp:195
-#: src/generator/ui/document_settings.cpp:362
-#: src/generator/ui/document_settings.cpp:363 rc.cpp:27
+#: src/generator/ui/document_settings.cpp:194
+#: src/generator/ui/document_settings.cpp:361
+#: src/generator/ui/document_settings.cpp:362 rc.cpp:27
 msgid "Document Theme"
 msgstr "Theme tài liệu"
 
-#: src/generator/ui/actions.cpp:193 src/generator/ui/document_settings.cpp:199
+#: src/generator/ui/actions.cpp:193 src/generator/ui/document_settings.cpp:198
 #: rc.cpp:33
 msgid "Twilight"
 msgstr "Nhá nhem"
 
-#: src/generator/ui/actions.cpp:194 src/generator/ui/document_settings.cpp:199
+#: src/generator/ui/actions.cpp:194 src/generator/ui/document_settings.cpp:198
 #: rc.cpp:36
 msgid "Dusk"
 msgstr "Chạng vạng"
 
-#: src/generator/ui/actions.cpp:195 src/generator/ui/document_settings.cpp:199
+#: src/generator/ui/actions.cpp:195 src/generator/ui/document_settings.cpp:198
 #: rc.cpp:39
 msgid "Dark"
 msgstr "Tối"
@@ -1247,8 +1251,8 @@ msgid "Toggle Twilight Mode"
 msgstr "Bật/tắt chế độ nhá nhem"
 
 #: src/generator/ui/actions.cpp:263 src/generator/ui/actions.cpp:287
+#: src/generator/ui/document_settings.cpp:362
 #: src/generator/ui/document_settings.cpp:363
-#: src/generator/ui/document_settings.cpp:364
 msgid "%1 (Local)"
 msgstr "%1 (Cục bộ)"
 
@@ -1256,75 +1260,75 @@ msgstr "%1 (Cục bộ)"
 msgid "Document Settings (Local)…"
 msgstr "Cài đặt tài liệu (Cục bộ)…"
 
-#: src/generator/ui/document_settings.cpp:134
+#: src/generator/ui/document_settings.cpp:133
 msgid "Could not save document settings."
 msgstr "Không thể lưu cài đặt tài liệu."
 
-#: src/generator/ui/document_settings.cpp:167
+#: src/generator/ui/document_settings.cpp:166
 msgid "Could not reload the book with the new layout."
 msgstr "Không thể tải lại sách với bố cục mới."
 
-#: src/generator/ui/document_settings.cpp:183
+#: src/generator/ui/document_settings.cpp:182
 msgid "MuPDF-NG Document Settings"
 msgstr "Cài đặt tài liệu MuPDF-NG"
 
-#: src/generator/ui/document_settings.cpp:193
+#: src/generator/ui/document_settings.cpp:192
 msgid "Settings saved for this document only."
 msgstr "Cài đặt chỉ được lưu cho tài liệu này."
 
-#: src/generator/ui/document_settings.cpp:204
+#: src/generator/ui/document_settings.cpp:203
 msgid "Theme"
 msgstr "Giao diện"
 
-#: src/generator/ui/document_settings.cpp:208
+#: src/generator/ui/document_settings.cpp:207
 msgid "Ebook layout"
 msgstr "Bố cục sách điện tử"
 
-#: src/generator/ui/document_settings.cpp:220 rc.cpp:138
+#: src/generator/ui/document_settings.cpp:219 rc.cpp:138
 msgid " pt"
 msgstr " pt"
 
-#: src/generator/ui/document_settings.cpp:221 rc.cpp:135
+#: src/generator/ui/document_settings.cpp:220 rc.cpp:135
 msgid "Font Size"
 msgstr "Cỡ chữ"
 
-#: src/generator/ui/document_settings.cpp:224 rc.cpp:141
+#: src/generator/ui/document_settings.cpp:223 rc.cpp:141
 msgid "Font Family"
 msgstr "Phông chữ"
 
-#: src/generator/ui/document_settings.cpp:230 rc.cpp:144
+#: src/generator/ui/document_settings.cpp:229 rc.cpp:144
 msgid "Line Spacing"
 msgstr "Giãn dòng"
 
-#: src/generator/ui/document_settings.cpp:237 rc.cpp:147
+#: src/generator/ui/document_settings.cpp:236 rc.cpp:147
 msgid "Page Size"
 msgstr "Khổ giấy"
 
-#: src/generator/ui/document_settings.cpp:238 rc.cpp:150
+#: src/generator/ui/document_settings.cpp:237 rc.cpp:150
 msgid "Ignore ebook's built-in CSS"
 msgstr "Bỏ qua CSS có sẵn của sách điện tử"
 
-#: src/generator/ui/document_settings.cpp:267
+#: src/generator/ui/document_settings.cpp:266
 msgid "Reopen this book from a local file to change its layout."
 msgstr "Mở lại sách từ tệp cục bộ để thay đổi bố cục."
 
-#: src/generator/ui/document_settings.cpp:288
+#: src/generator/ui/document_settings.cpp:287
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: src/generator/ui/document_settings.cpp:298
+#: src/generator/ui/document_settings.cpp:297
 msgid "Trigger Mode"
 msgstr "Chế độ kích hoạt"
 
-#: src/generator/ui/document_settings.cpp:299
+#: src/generator/ui/document_settings.cpp:298
 msgid "Show OCR notifications"
 msgstr "Hiện thông báo OCR"
 
-#: src/generator/ui/document_settings.cpp:305
+#: src/generator/ui/document_settings.cpp:304
 msgid "%1 (unavailable)"
 msgstr "%1 (không khả dụng)"
 
-#: src/generator/ui/document_settings.cpp:324
+#: src/generator/ui/document_settings.cpp:323
 msgid ""
 "Layout changes reload the book and may change page numbers. Theme changes "
 "apply immediately."
@@ -1332,7 +1336,7 @@ msgstr ""
 "Thay đổi bố cục sẽ tải lại sách và có thể thay đổi số trang. Thay đổi giao "
 "diện có hiệu lực ngay."
 
-#: src/generator/ui/document_settings.cpp:325
+#: src/generator/ui/document_settings.cpp:324
 msgid "OCR and theme changes apply immediately."
 msgstr "Thay đổi OCR và giao diện có hiệu lực ngay."
 
@@ -1340,7 +1344,7 @@ msgstr "Thay đổi OCR và giao diện có hiệu lực ngay."
 msgid "Expected format: %1"
 msgstr "Định dạng mong đợi: %1"
 
-#: src/generator/proxy/annotation.cpp:87
+#: src/generator/proxy/annotation.cpp:62
 msgid ""
 "Signature\n"
 "Placeholder"
@@ -1384,23 +1388,31 @@ msgstr "Markdown"
 msgid "Export to Markdown finished."
 msgstr "Đã hoàn tất kết xuất Markdown"
 
-#: src/generator/export.cpp:104
+#: src/generator/export.cpp:68
+msgid "HTML"
+msgstr "HTML"
+
+#: src/generator/export.cpp:68
+msgid "Export to HTML finished."
+msgstr "Đã hoàn tất kết xuất HTML"
+
+#: src/generator/export.cpp:105
 msgid "Annotation File (XFDF)"
 msgstr "Tệp chú thích (XFDF)"
 
-#: src/generator/export.cpp:122
+#: src/generator/export.cpp:123
 msgid "Starting to export to PDF."
 msgstr "Đang bắt đầu xuất PDF."
 
-#: src/generator/export.cpp:141
+#: src/generator/export.cpp:142
 msgid "XFDF export does not support rotated PDF pages."
 msgstr "Xuất XFDF không hỗ trợ các trang PDF được xoay."
 
-#: src/generator/export.cpp:142
+#: src/generator/export.cpp:143
 msgid "Could not check PDF page rotation for XFDF export."
 msgstr "Không thể kiểm tra góc xoay trang PDF để xuất XFDF."
 
-#: src/generator/export.cpp:153
+#: src/generator/export.cpp:154
 msgid "Export to XFDF finished."
 msgstr "Đã hoàn tất kết xuất XFDF"
 

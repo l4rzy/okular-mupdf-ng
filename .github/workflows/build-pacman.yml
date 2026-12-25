@@ -53,7 +53,6 @@ jobs:
             kconfigwidgets \
             kio \
             okular \
-            mupdf \
             openssl \
             nss \
             libmd \
@@ -94,8 +93,7 @@ jobs:
             mv "$package" "${package%.pkg.tar.zst}.${DISTRO}.pkg.tar.zst"
           done
 
-      # Build and test both variants; publish only the patched bundled-MuPDF package.
-      - name: Upload bundled-MuPDF package
+      - name: Upload package
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.distro }}-package

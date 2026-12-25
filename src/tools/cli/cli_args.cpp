@@ -411,15 +411,10 @@ QString helpTextFor(Command::Kind kind)
                           "run 'mupdfng-cli <command> --help' for command options.\n");
 }
 
-QString versionText(const QString& mupdfVersion,
-                    const QString& source,
-                    std::optional<bool> systemMuPdf,
-                    std::string_view gitBuild)
+QString versionText(const QString& mupdfVersion, const QString& source, std::string_view gitBuild)
 {
     QString engine = source.isEmpty() ? QStringLiteral("MuPDF %1").arg(mupdfVersion)
-                                      : QStringLiteral("%1: MuPDF %2").arg(source, mupdfVersion);
-    if (systemMuPdf.has_value())
-        engine += *systemMuPdf ? QStringLiteral(" (system library)") : QStringLiteral(" (bundled, patched)");
+                                      : QStringLiteral("%1: MuPDF %2 (bundled, patched)").arg(source, mupdfVersion);
     QString version = QStringLiteral("mupdfng-cli %1")
                           .arg(QString::fromUtf8(::Mu::VERSION.data(), static_cast<qsizetype>(::Mu::VERSION.size())));
     if (!gitBuild.empty())

@@ -165,7 +165,6 @@ target_compile_definitions(test_generator_layers PRIVATE
     TEST_LAYER_PDF="${CMAKE_CURRENT_SOURCE_DIR}/pdf/layers.pdf"
     TEST_MOBI_PATH="${CMAKE_CURRENT_SOURCE_DIR}/mobi/legacy-palmdoc.mobi"
     TEST_MOBI_TOC_PATH="${CMAKE_CURRENT_SOURCE_DIR}/mobi/toc-palmdoc.mobi"
-    TEST_BUNDLED_MOBI_TOC=$<NOT:$<BOOL:${USE_SYSTEM_MUPDF}>>
     TEST_PLUGIN_ROOT="$<TARGET_FILE_DIR:okularGenerator_mupdfng>/.."
     TEST_WORKER_DIR="$<TARGET_FILE_DIR:paperbox-worker>")
 add_dependencies(test_generator_layers okularGenerator_mupdfng paperbox-worker)
@@ -184,7 +183,6 @@ add_layer_test(test_generator_epub generator/test_epub.cpp "generator;integratio
 target_include_directories(test_generator_epub PRIVATE "${PAPERBOX_SOURCE_DIR}/src" ../src ${OKULAR_CORE_INCLUDE_DIR} ${MU_GENERATED_INCLUDE_DIR})
 target_link_libraries(test_generator_epub PRIVATE Qt6::Gui Qt6::PrintSupport Okular::Core KF6::ConfigCore ng_plugin_util paperbox_mupdf_engine KF6::XmlGui)
 target_compile_definitions(test_generator_epub PRIVATE
-    TEST_BUNDLED_MUPDF=$<NOT:$<BOOL:${USE_SYSTEM_MUPDF}>>
     TEST_EPUB_DIR="${CMAKE_CURRENT_SOURCE_DIR}/epub"
     TEST_XPS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/xps"
     TEST_MOBI_DIR="${CMAKE_CURRENT_SOURCE_DIR}/mobi"

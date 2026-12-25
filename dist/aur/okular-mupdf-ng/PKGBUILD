@@ -18,7 +18,7 @@ depends=('brotli' 'freetype2' 'glibc' 'kconfig' 'kconfigwidgets'
 makedepends=('cmake>=3.20' 'extra-cmake-modules>=6.3.0' 'gcc' 'gettext' 'git'
              'make' 'ninja' 'patch' 'pkgconf' 'python' 'qt6-tools' 'cargo')
 checkdepends=('openssl' 'tesseract-data-eng' 'ttf-dejavu')
-conflicts=('okular-mupdf-ng-dynamic' 'okular-mupdf-ng-git')
+conflicts=('okular-mupdf-ng-git')
 source=("$_pkgname::git+$url.git#tag=v$pkgver"
         'paperbox::git+https://github.com/l4rzy/paperbox'
         "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/$_mupdfver/mupdf-$_mupdfver-source.tar.gz")

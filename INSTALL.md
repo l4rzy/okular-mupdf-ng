@@ -94,8 +94,6 @@ python3 thirdparty/paperbox/script/download-mupdf.py
 cargo fetch --locked --manifest-path thirdparty/paperbox/src/worker/engine/kindle/Cargo.toml
 ```
 
-`-DUSE_SYSTEM_MUPDF=ON` lets the Paperbox worker use a compatible system MuPDF.
-
 ```bash
 # Debug build and full test suite
 make dev

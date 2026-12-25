@@ -130,9 +130,7 @@ QString workerVersionText()
     if (!client.start(QString()))
         return { };
     const QString version = QString::fromStdString(client.paperboxClient().engineVersion());
-    const QString text = version.isEmpty()
-        ? QString()
-        : versionText(version, QStringLiteral("Worker"), client.paperboxClient().usesSystemMuPdf());
+    const QString text = version.isEmpty() ? QString() : versionText(version, QStringLiteral("Worker"));
     client.stop();
     return text;
 }

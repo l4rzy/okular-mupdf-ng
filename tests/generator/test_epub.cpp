@@ -785,8 +785,6 @@ private slots:
 
     void rootRelativeRoundTrip()
     {
-        if (!TEST_BUNDLED_MUPDF)
-            QSKIP("Regression coverage for the bundled MuPDF rem patch");
         QFETCH(int, fontSize);
         const QString source = QStringLiteral(TEST_EPUB_DIR "/layout/rem.epub");
         const auto config = KSharedConfig::openConfig(QStringLiteral("okular-mupdf-ngrc"));
@@ -972,8 +970,7 @@ private slots:
             QCOMPARE(inspection.images, 2);
             QVERIFY(inspection.embeddedFont);
             // The image alignment fix is carried by the bundled MuPDF patches.
-            if (TEST_BUNDLED_MUPDF)
-                QVERIFY(!inspection.overlappingText);
+            QVERIFY(!inspection.overlappingText);
             QCOMPARE(document.openDocument(output,
                                            QUrl::fromLocalFile(output),
                                            QMimeDatabase().mimeTypeForName(QStringLiteral("application/pdf"))),

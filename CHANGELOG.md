@@ -33,6 +33,8 @@ Changes since 0.5.0.
 - Moved document processing to Paperbox and added Rust dependencies for Kindle
   support.
 - Added Arch Linux OBS packaging and optional Bubblewrap support.
+- Removed the separate system-MuPDF build and package variants; builds now
+  always use the bundled, patched MuPDF.
 - Added LLVM coverage reports and SonarCloud analysis, and expanded CI and
   regression tests.
 - Updated distribution recipes, documentation, and translations. Debian and

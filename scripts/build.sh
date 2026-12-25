@@ -52,11 +52,11 @@ if [[ ! -f "$paperbox/CMakeLists.txt" ]]; then
   exit 1
 fi
 
-# The system variant and explicit source paths supply their own MuPDF.
+# Explicit source paths supply their own MuPDF.
 bundled_mupdf=1
 for arg in "${@:2}"; do
   case "$arg" in
-    -DUSE_SYSTEM_MUPDF=ON|-DUSE_SYSTEM_MUPDF:BOOL=ON|-DMUPDF_SOURCE_DIR=*|-DMUPDF_SOURCE_DIR:PATH=*|-DPAPERBOX_MUPDF_SOURCE_DIR=*|-DPAPERBOX_MUPDF_SOURCE_DIR:PATH=*)
+    -DMUPDF_SOURCE_DIR=*|-DMUPDF_SOURCE_DIR:PATH=*|-DPAPERBOX_MUPDF_SOURCE_DIR=*|-DPAPERBOX_MUPDF_SOURCE_DIR:PATH=*)
       bundled_mupdf=0
       ;;
   esac

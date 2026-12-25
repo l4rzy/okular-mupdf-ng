@@ -95,7 +95,6 @@ jobs:
             -DCMAKE_CXX_COMPILER="$CXX" \
             -DCMAKE_INSTALL_PREFIX=/usr \
             -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
-            -DUSE_SYSTEM_MUPDF=OFF \
             -DBUILD_TESTING=ON \
             -DENABLE_MU_DEBUG=ON \
             -DTESSDATA_DIR=/usr/share/tesseract-ocr/5/tessdata

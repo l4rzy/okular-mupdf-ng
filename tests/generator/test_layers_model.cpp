@@ -105,8 +105,6 @@ private slots:
 
     void opensMobiWithExplicitToc()
     {
-        if (!TEST_BUNDLED_MOBI_TOC)
-            QSKIP("Explicit MOBI TOC requires the bundled MuPDF patch");
         Okular::Document document(nullptr);
         const QString path = QStringLiteral(TEST_MOBI_TOC_PATH);
         QCOMPARE(document.openDocument(path, QUrl::fromLocalFile(path), QMimeDatabase().mimeTypeForFile(path)),

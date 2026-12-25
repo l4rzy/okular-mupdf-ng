@@ -89,7 +89,6 @@ cargo fetch --locked --manifest-path thirdparty/paperbox/src/worker/engine/kindl
     -DKDE_INSTALL_LIBDIR:PATH=%{_lib} \
     -DKDE_INSTALL_SBINDIR:PATH=%{_sbindir} \
     -DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=ON \
-    -DUSE_SYSTEM_MUPDF:BOOL=OFF \
     -DBUILD_TESTING:BOOL=%{with tests} \
     -DENABLE_LTO:BOOL=OFF \
     -DENABLE_BUILD_TREE_WORKER:BOOL=OFF \
