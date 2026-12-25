@@ -1,3 +1,14 @@
+okular-mupdf-ng (0.7.0-1) unstable; urgency=medium
+
+  * Update to version 0.7.0.
+  * Add HTML export for ebooks in Okular and mupdfng-cli.
+  * Apply ebook line spacing and built-in CSS settings in mupdfng-cli --use-layout.
+  * Update bundled Paperbox with improved HTML generation.
+  * Remove the separate system-MuPDF build and dynamic package.
+  * Refresh the application icon, documentation, and translations.
+
+ -- l4rzy <me@23ro.org>  Fri, 25 Dec 2026 00:32:49 -0500
+
 okular-mupdf-ng (0.6.9-1) unstable; urgency=medium
 
   * Update to version 0.6.9.

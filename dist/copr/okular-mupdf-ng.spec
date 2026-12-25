@@ -4,7 +4,7 @@
 %global mupdf_version 1.28.7
 %global mupdf_sha256 4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea
 # Match the Paperbox submodule commit recorded by the release tag.
-%global paperbox_commit 5f893a8999f7904e3d53c35045cfcc5c54db1fdd
+%global paperbox_commit c5daa7ad63efd5e51dbef07e45408432957fa801
 %global _vpath_builddir build
 %global tessdata_dir %{_datadir}/tesseract/tessdata
 # Work around unresolved debug-info references when GCC LTO links libpaperbox.a.
@@ -13,7 +13,7 @@
 %bcond_without tests
 
 Name:           okular-mupdf-ng
-Version:        0.6.9
+Version:        0.7.0
 Release:        1%{?dist}
 Summary:        Secure and fast MuPDF-based backend for Okular
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND OFL-1.1 AND BSD-2-Clause
@@ -121,6 +121,14 @@ ctest --test-dir %{_vpath_builddir} --output-on-failure --parallel %{_smp_build_
 %{_datadir}/okular-mupdf-ng/Allura-Regular.ttf
 
 %changelog
+* Fri Dec 25 2026 l4rzy <me@23ro.org> - 0.7.0-1
+- Update to version 0.7.0.
+- Add HTML export for ebooks in Okular and mupdfng-cli.
+- Apply ebook line spacing and built-in CSS settings in mupdfng-cli --use-layout.
+- Update bundled Paperbox with improved HTML generation.
+- Remove the separate system-MuPDF build and dynamic package.
+- Refresh the application icon, documentation, and translations.
+
 * Thu Dec 17 2026 l4rzy <me@23ro.org> - 0.6.9-1
 - Update to version 0.6.9.
 - Update bundled Paperbox with reduced empty-link sweeps and scoped worker budgets.
